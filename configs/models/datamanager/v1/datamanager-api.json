@@ -1,428 +1,1752 @@
 {
+  "ownerDomain": "google.com",
+  "discoveryVersion": "v1",
+  "version": "v1",
+  "mtlsRootUrl": "https://datamanager.mtls.googleapis.com/",
+  "kind": "discovery#restDescription",
   "auth": {
     "oauth2": {
       "scopes": {
+        "https://www.googleapis.com/auth/datamanager.partnerlink": {
+          "description": "View, create, or delete your partner links in Google Ads, Marketing Platform (Campaign Manager 360, Search Ads 360, Display & Video 360), and Analytics"
+        },
         "https://www.googleapis.com/auth/datamanager": {
-          "description": "See, edit, create, import, or delete your customer data in Google Ads, Google Marketing Platform (Campaign Manager 360, Search Ads 360, Display \u0026 Video 360), and Google Analytics"
+          "description": "See, edit, create, import, or delete your customer data in Google Ads, Google Marketing Platform (Campaign Manager 360, Search Ads 360, Display & Video 360), and Google Analytics"
         }
       }
     }
   },
-  "basePath": "",
-  "baseUrl": "https://datamanager.googleapis.com/",
-  "batchPath": "batch",
+  "version_module": true,
   "canonicalName": "Data Manager",
-  "description": "A unified ingestion API for data partners, agencies and advertisers to connect first-party data across Google advertising products.",
-  "discoveryVersion": "v1",
-  "documentationLink": "https://developers.google.com/data-manager",
-  "fullyEncodeReservedExpansion": true,
-  "icons": {
-    "x16": "http://www.google.com/images/icons/product/search-16.gif",
-    "x32": "http://www.google.com/images/icons/product/search-32.gif"
-  },
-  "id": "datamanager:v1",
-  "kind": "discovery#restDescription",
-  "mtlsRootUrl": "https://datamanager.mtls.googleapis.com/",
-  "name": "datamanager",
-  "ownerDomain": "google.com",
   "ownerName": "Google",
-  "parameters": {
-    "$.xgafv": {
-      "description": "V1 error format.",
-      "enum": [
-        "1",
-        "2"
-      ],
-      "enumDescriptions": [
-        "v1 error format",
-        "v2 error format"
-      ],
-      "location": "query",
-      "type": "string"
-    },
-    "access_token": {
-      "description": "OAuth access token.",
-      "location": "query",
-      "type": "string"
-    },
-    "alt": {
-      "default": "json",
-      "description": "Data format for response.",
-      "enum": [
-        "json",
-        "media",
-        "proto"
-      ],
-      "enumDescriptions": [
-        "Responses with Content-Type of application/json",
-        "Media download with context-dependent Content-Type",
-        "Responses with Content-Type of application/x-protobuf"
-      ],
-      "location": "query",
-      "type": "string"
-    },
-    "callback": {
-      "description": "JSONP",
-      "location": "query",
-      "type": "string"
-    },
-    "fields": {
-      "description": "Selector specifying which fields to include in a partial response.",
-      "location": "query",
-      "type": "string"
-    },
-    "key": {
-      "description": "API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token.",
-      "location": "query",
-      "type": "string"
-    },
-    "oauth_token": {
-      "description": "OAuth 2.0 token for the current user.",
-      "location": "query",
-      "type": "string"
-    },
-    "prettyPrint": {
-      "default": "true",
-      "description": "Returns response with indentations and line breaks.",
-      "location": "query",
-      "type": "boolean"
-    },
-    "quotaUser": {
-      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters.",
-      "location": "query",
-      "type": "string"
-    },
-    "uploadType": {
-      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\").",
-      "location": "query",
-      "type": "string"
-    },
-    "upload_protocol": {
-      "description": "Upload protocol for media (e.g. \"raw\", \"multipart\").",
-      "location": "query",
-      "type": "string"
-    }
-  },
-  "protocol": "rest",
-  "resources": {
-    "audienceMembers": {
-      "methods": {
-        "ingest": {
-          "description": "Uploads a list of AudienceMember resources to the provided Destination.",
-          "flatPath": "v1/audienceMembers:ingest",
-          "httpMethod": "POST",
-          "id": "datamanager.audienceMembers.ingest",
-          "parameterOrder": [],
-          "parameters": {},
-          "path": "v1/audienceMembers:ingest",
-          "request": {
-            "$ref": "IngestAudienceMembersRequest"
-          },
-          "response": {
-            "$ref": "IngestAudienceMembersResponse"
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/datamanager"
-          ]
-        },
-        "remove": {
-          "description": "Removes a list of AudienceMember resources from the provided Destination.",
-          "flatPath": "v1/audienceMembers:remove",
-          "httpMethod": "POST",
-          "id": "datamanager.audienceMembers.remove",
-          "parameterOrder": [],
-          "parameters": {},
-          "path": "v1/audienceMembers:remove",
-          "request": {
-            "$ref": "RemoveAudienceMembersRequest"
-          },
-          "response": {
-            "$ref": "RemoveAudienceMembersResponse"
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/datamanager"
-          ]
-        }
-      }
-    },
-    "events": {
-      "methods": {
-        "ingest": {
-          "description": "Uploads a list of Event resources from the provided Destination.",
-          "flatPath": "v1/events:ingest",
-          "httpMethod": "POST",
-          "id": "datamanager.events.ingest",
-          "parameterOrder": [],
-          "parameters": {},
-          "path": "v1/events:ingest",
-          "request": {
-            "$ref": "IngestEventsRequest"
-          },
-          "response": {
-            "$ref": "IngestEventsResponse"
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/datamanager"
-          ]
-        }
-      }
-    },
-    "requestStatus": {
-      "methods": {
-        "retrieve": {
-          "description": "Gets the status of a request given request id.",
-          "flatPath": "v1/requestStatus:retrieve",
-          "httpMethod": "GET",
-          "id": "datamanager.requestStatus.retrieve",
-          "parameterOrder": [],
-          "parameters": {
-            "requestId": {
-              "description": "Required. Required. The request ID of the Data Manager API request.",
-              "location": "query",
-              "type": "string"
-            }
-          },
-          "path": "v1/requestStatus:retrieve",
-          "response": {
-            "$ref": "RetrieveRequestStatusResponse"
-          },
-          "scopes": [
-            "https://www.googleapis.com/auth/datamanager"
-          ]
-        }
-      }
-    }
-  },
-  "revision": "20251006",
-  "rootUrl": "https://datamanager.googleapis.com/",
   "schemas": {
-    "AdIdentifiers": {
-      "description": "Identifiers and other information used to match the conversion event with other online activity (such as ad clicks).",
-      "id": "AdIdentifiers",
+    "RequestStatusPerDestination": {
+      "type": "object",
       "properties": {
-        "gbraid": {
-          "description": "Optional. The click identifier for clicks associated with app events and originating from iOS devices starting with iOS14.",
+        "audienceMembersRemovalStatus": {
+          "$ref": "RemoveAudienceMembersStatus"
+        },
+        "eventsIngestionStatus": {
+          "$ref": "IngestEventsStatus"
+        },
+        "destination": {
+          "$ref": "Destination"
+        },
+        "warningInfo": {
+          "$ref": "WarningInfo"
+        },
+        "removeAllAudienceMembersStatus": {
+          "$ref": "RemoveAllAudienceMembersStatus"
+        },
+        "errorInfo": {
+          "$ref": "ErrorInfo"
+        },
+        "audienceMembersIngestionStatus": {
+          "$ref": "IngestAudienceMembersStatus"
+        },
+        "requestStatus": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "REQUEST_STATUS_UNKNOWN",
+            "SUCCESS",
+            "PROCESSING",
+            "FAILED",
+            "PARTIAL_SUCCESS"
+          ]
+        }
+      },
+      "id": "RequestStatusPerDestination"
+    },
+    "UserListLicensePricing": {
+      "id": "UserListLicensePricing",
+      "type": "object",
+      "properties": {
+        "currencyCode": {
           "type": "string"
         },
-        "gclid": {
-          "description": "Optional. The Google click ID (gclid) associated with this event.",
+        "costMicros": {
+          "format": "int64",
           "type": "string"
         },
-        "landingPageDeviceInfo": {
-          "$ref": "DeviceInfo",
-          "description": "Optional. Information gathered about the device being used (if any) at the time of landing onto the advertiser’s site after interacting with the ad."
-        },
-        "sessionAttributes": {
-          "description": "Optional. Session attributes for event attribution and modeling.",
+        "endTime": {
+          "format": "google-datetime",
           "type": "string"
         },
-        "wbraid": {
-          "description": "Optional. The click identifier for clicks associated with web events and originating from iOS devices starting with iOS14.",
+        "maxCostMicros": {
+          "type": "string",
+          "format": "int64"
+        },
+        "startTime": {
+          "format": "google-datetime",
+          "readOnly": true,
           "type": "string"
+        },
+        "pricingActive": {
+          "type": "boolean",
+          "readOnly": true
+        },
+        "pricingId": {
+          "type": "string",
+          "format": "int64",
+          "readOnly": true
+        },
+        "costType": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "USER_LIST_PRICING_COST_TYPE_UNSPECIFIED",
+            "CPC",
+            "CPM",
+            "MEDIA_SHARE"
+          ]
+        },
+        "buyerApprovalState": {
+          "readOnly": true,
+          "type": "string",
+          "enum": [
+            "USER_LIST_PRICING_BUYER_APPROVAL_STATE_UNSPECIFIED",
+            "PENDING",
+            "APPROVED",
+            "REJECTED"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    "RemoveAllAudienceMembersResponse": {
+      "type": "object",
+      "id": "RemoveAllAudienceMembersResponse",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        }
+      }
+    },
+    "PartnerMatchUserList": {
+      "id": "PartnerMatchUserList",
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "userListId": {
+          "type": "string",
+          "format": "int64"
         }
       },
       "type": "object"
     },
-    "AddressInfo": {
-      "description": "Address information for the user.",
-      "id": "AddressInfo",
+    "IngestEventsRequest": {
+      "id": "IngestEventsRequest",
       "properties": {
-        "familyName": {
-          "description": "Required. Family (last) name of the user, all lowercase, with no punctuation, no leading or trailing whitespace, and hashed as SHA-256.",
-          "type": "string"
+        "destinations": {
+          "items": {
+            "$ref": "Destination"
+          },
+          "type": "array"
         },
-        "givenName": {
-          "description": "Required. Given (first) name of the user, all lowercase, with no punctuation, no leading or trailing whitespace, and hashed as SHA-256.",
-          "type": "string"
+        "validateOnly": {
+          "type": "boolean"
         },
-        "postalCode": {
-          "description": "Required. The postal code of the user's address.",
-          "type": "string"
+        "events": {
+          "items": {
+            "$ref": "Event"
+          },
+          "type": "array"
         },
-        "regionCode": {
-          "description": "Required. The 2-letter region code in ISO-3166-1 alpha-2 of the user's address.",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "AudienceMember": {
-      "description": "The audience member to be operated on.",
-      "id": "AudienceMember",
-      "properties": {
+        "encoding": {
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "ENCODING_UNSPECIFIED",
+            "HEX",
+            "BASE64"
+          ]
+        },
+        "encryptionInfo": {
+          "$ref": "EncryptionInfo"
+        },
         "consent": {
-          "$ref": "Consent",
-          "description": "Optional. The consent setting for the user."
+          "$ref": "Consent"
+        }
+      },
+      "type": "object"
+    },
+    "RetrieveInsightsResponse": {
+      "id": "RetrieveInsightsResponse",
+      "type": "object",
+      "properties": {
+        "marketingDataInsights": {
+          "type": "array",
+          "items": {
+            "$ref": "MarketingDataInsight"
+          }
+        }
+      }
+    },
+    "CoordinatorKeyInfo": {
+      "id": "CoordinatorKeyInfo",
+      "type": "object",
+      "properties": {
+        "keyId": {
+          "type": "string"
+        }
+      }
+    },
+    "RemoveUserIdDataStatus": {
+      "properties": {
+        "recordCount": {
+          "format": "int64",
+          "type": "string"
         },
-        "destinationReferences": {
-          "description": "Optional. Defines which Destination to send the audience member to.",
+        "userIdCount": {
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "id": "RemoveUserIdDataStatus"
+    },
+    "PartnerMatchLineItem": {
+      "type": "object",
+      "id": "PartnerMatchLineItem",
+      "properties": {
+        "lineItemId": {
+          "type": "string",
+          "format": "int64"
+        },
+        "displayName": {
+          "type": "string"
+        }
+      }
+    },
+    "CartData": {
+      "id": "CartData",
+      "properties": {
+        "merchantFeedLanguageCode": {
+          "type": "string"
+        },
+        "transactionDiscount": {
+          "type": "number",
+          "format": "double"
+        },
+        "couponCodes": {
           "items": {
             "type": "string"
           },
           "type": "array"
         },
-        "mobileData": {
-          "$ref": "MobileData",
-          "description": "Data identifying the user's mobile devices."
+        "merchantId": {
+          "type": "string"
         },
-        "pairData": {
-          "$ref": "PairData",
-          "description": "[Publisher Advertiser Identity Reconciliation (PAIR) IDs](//support.google.com/admanager/answer/15067908)."
-        },
-        "userData": {
-          "$ref": "UserData",
-          "description": "User-provided data that identifies the user."
-        }
-      },
-      "type": "object"
-    },
-    "CartData": {
-      "description": "The cart data associated with the event.",
-      "id": "CartData",
-      "properties": {
         "items": {
-          "description": "Optional. The list of items associated with the event.",
           "items": {
             "$ref": "Item"
           },
           "type": "array"
         },
         "merchantFeedLabel": {
-          "description": "Optional. The Merchant Center feed label associated with the feed of the items.",
-          "type": "string"
-        },
-        "merchantFeedLanguageCode": {
-          "description": "Optional. The language code in ISO 639-1 associated with the Merchant Center feed of the items.where your items are uploaded.",
-          "type": "string"
-        },
-        "merchantId": {
-          "description": "Optional. The Merchant Center ID associated with the items.",
-          "type": "string"
-        },
-        "transactionDiscount": {
-          "description": "Optional. The sum of all discounts associated with the transaction.",
-          "format": "double",
-          "type": "number"
-        }
-      },
-      "type": "object"
-    },
-    "Consent": {
-      "description": "[Digital Markets Act (DMA)](//digital-markets-act.ec.europa.eu/index_en) consent settings for the user.",
-      "id": "Consent",
-      "properties": {
-        "adPersonalization": {
-          "description": "Optional. Represents if the user consents to ad personalization.",
-          "enum": [
-            "CONSENT_STATUS_UNSPECIFIED",
-            "CONSENT_GRANTED",
-            "CONSENT_DENIED"
-          ],
-          "enumDescriptions": [
-            "Not specified.",
-            "Granted.",
-            "Denied."
-          ],
-          "type": "string"
-        },
-        "adUserData": {
-          "description": "Optional. Represents if the user consents to ad user data.",
-          "enum": [
-            "CONSENT_STATUS_UNSPECIFIED",
-            "CONSENT_GRANTED",
-            "CONSENT_DENIED"
-          ],
-          "enumDescriptions": [
-            "Not specified.",
-            "Granted.",
-            "Denied."
-          ],
           "type": "string"
         }
       },
       "type": "object"
     },
-    "CustomVariable": {
-      "description": "Custom variable for ads conversions.",
-      "id": "CustomVariable",
+    "PartnerAudienceInfo": {
       "properties": {
-        "destinationReferences": {
-          "description": "Optional. Reference string used to determine which of the Event.destination_references the custom variable should be sent to. If empty, the Event.destination_references will be used.",
+        "commercePartner": {
+          "type": "string"
+        },
+        "partnerAudienceSource": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "PARTNER_AUDIENCE_SOURCE_UNSPECIFIED",
+            "COMMERCE_AUDIENCE",
+            "LINEAR_TV_AUDIENCE",
+            "AGENCY_PROVIDER_AUDIENCE"
+          ]
+        }
+      },
+      "id": "PartnerAudienceInfo",
+      "type": "object"
+    },
+    "ListUserListDirectLicensesResponse": {
+      "properties": {
+        "userListDirectLicenses": {
+          "type": "array",
           "items": {
-            "type": "string"
-          },
-          "type": "array"
+            "$ref": "UserListDirectLicense"
+          }
         },
-        "value": {
-          "description": "Optional. The value to store for the custom variable.",
-          "type": "string"
-        },
-        "variable": {
-          "description": "Optional. The name of the custom variable to set. If the variable is not found for the given destination, it will be ignored.",
+        "nextPageToken": {
           "type": "string"
         }
       },
+      "id": "ListUserListDirectLicensesResponse",
       "type": "object"
     },
-    "Destination": {
-      "description": "The Google product you're sending data to. For example, a Google Ads account.",
-      "id": "Destination",
+    "RemoveGoogleUserIdDataStatus": {
+      "id": "RemoveGoogleUserIdDataStatus",
+      "type": "object",
       "properties": {
-        "linkedAccount": {
-          "$ref": "ProductAccount",
-          "description": "Optional. An account that the calling user's `login_account` has access to, through an established account link. For example, a data partner's `login_account` might have access to a client's `linked_account`. The partner might use this field to send data from the `linked_account` to another `operating_account`."
-        },
-        "loginAccount": {
-          "$ref": "ProductAccount",
-          "description": "Optional. The account used to make this API call. To add or remove data from the `operating_account`, this `login_account` must have write access to the `operating_account`. For example, a manager account of the `operating_account`, or an account with an established link to the `operating_account`."
-        },
-        "operatingAccount": {
-          "$ref": "ProductAccount",
-          "description": "Required. The account to send the data to or remove the data from."
-        },
-        "productDestinationId": {
-          "description": "Required. The object within the product account to ingest into. For example, a Google Ads audience ID, a Display \u0026 Video 360 audience ID or a Google Ads conversion action ID.",
+        "recordCount": {
+          "format": "int64",
           "type": "string"
         },
-        "reference": {
-          "description": "Optional. ID for this `Destination` resource, unique within the request. Use to reference this `Destination` in the IngestEventsRequest and IngestAudienceMembersRequest.",
-          "type": "string"
+        "googleUserIdCount": {
+          "type": "string",
+          "format": "int64"
         }
-      },
-      "type": "object"
+      }
     },
-    "DeviceInfo": {
-      "description": "Information about the device being used (if any) when the event happened.",
-      "id": "DeviceInfo",
+    "FieldWarning": {
+      "id": "FieldWarning",
       "properties": {
-        "ipAddress": {
-          "description": "Optional. The IP address of the device for the given context. **Note:** Google Ads does not support IP address matching for end users in the European Economic Area (EEA), United Kingdom (UK), or Switzerland (CH). Add logic to conditionally exclude sharing IP addresses from users from these regions and ensure that you provide users with clear and comprehensive information about the data you collect on your sites, apps, and other properties and get consent where required by law or any applicable Google policies. See the [About offline conversion imports](https://support.google.com/google-ads/answer/2998031) page for more details.",
+        "description": {
           "type": "string"
         },
-        "userAgent": {
-          "description": "Optional. The user-agent string of the device for the given context.",
+        "field": {
           "type": "string"
+        },
+        "reason": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "WARNING_REASON_UNSPECIFIED",
+            "WARNING_REASON_CUSTOM_VARIABLE_NOT_ENABLED",
+            "WARNING_REASON_CUSTOM_VARIABLE_NOT_PREDEFINED",
+            "WARNING_REASON_CART_DATA_NOT_SUPPORTED_WITH_GBRAID_OR_WBRAID",
+            "WARNING_REASON_CART_DATA_ITEM_MERCHANT_PRODUCT_ID_MISSING",
+            "WARNING_REASON_CART_DATA_ITEM_UNIT_PRICE_MISSING",
+            "WARNING_REASON_GENERIC",
+            "WARNING_REASON_INVALID_CLIENT_ID",
+            "WARNING_REASON_INVALID_SUBDIVISION_CODE",
+            "WARNING_REASON_INVALID_REGION_CODE",
+            "WARNING_REASON_INVALID_SUBCONTINENT_CODE",
+            "WARNING_REASON_INVALID_CONTINENT_CODE",
+            "WARNING_REASON_INVALID_DEVICE_CATEGORY",
+            "WARNING_REASON_INVALID_DEVICE_SCREEN_RESOLUTION",
+            "WARNING_REASON_INVALID_MERCHANT_ID",
+            "WARNING_REASON_INVALID_NUMBER_FORMAT",
+            "WARNING_REASON_INVALID_SHA256_FORMAT",
+            "WARNING_REASON_INVALID_MERCHANT_FEED_LANGUAGE_CODE",
+            "WARNING_REASON_FIELD_VALUE_TOO_LONG",
+            "WARNING_REASON_FIELD_VALUE_TOO_SHORT",
+            "WARNING_REASON_VALUE_TOO_HIGH",
+            "WARNING_REASON_VALUE_TOO_LOW",
+            "WARNING_REASON_TOO_MANY_ELEMENTS",
+            "WARNING_REASON_DUPLICATE_ELEMENTS",
+            "WARNING_REASON_CUSTOM_VARIABLES_NOT_SUPPORTED_WITH_GBRAID_OR_WBRAID",
+            "WARNING_REASON_ADIDENTIFIER_NOT_USED"
+          ]
         }
       },
       "type": "object"
     },
     "EncryptionInfo": {
-      "description": "Encryption information for the data being ingested.",
       "id": "EncryptionInfo",
+      "type": "object",
       "properties": {
+        "awsWrappedKeyInfo": {
+          "$ref": "AwsWrappedKeyInfo"
+        },
+        "coordinatorKeyInfo": {
+          "$ref": "CoordinatorKeyInfo"
+        },
         "gcpWrappedKeyInfo": {
-          "$ref": "GcpWrappedKeyInfo",
-          "description": "Google Cloud Platform wrapped key information."
+          "$ref": "GcpWrappedKeyInfo"
+        }
+      }
+    },
+    "TermsOfService": {
+      "type": "object",
+      "properties": {
+        "customerMatchTermsOfServiceStatus": {
+          "type": "string",
+          "enum": [
+            "TERMS_OF_SERVICE_STATUS_UNSPECIFIED",
+            "ACCEPTED",
+            "REJECTED"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
+        }
+      },
+      "id": "TermsOfService"
+    },
+    "AwsWrappedKeyInfo": {
+      "type": "object",
+      "id": "AwsWrappedKeyInfo",
+      "properties": {
+        "roleArn": {
+          "type": "string"
+        },
+        "keyType": {
+          "enumDescriptions": [
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "KEY_TYPE_UNSPECIFIED",
+            "XCHACHA20_POLY1305"
+          ]
+        },
+        "encryptedDek": {
+          "type": "string"
+        },
+        "kekUri": {
+          "type": "string"
+        }
+      }
+    },
+    "UserProperties": {
+      "type": "object",
+      "id": "UserProperties",
+      "properties": {
+        "additionalUserProperties": {
+          "type": "array",
+          "items": {
+            "$ref": "UserProperty"
+          }
+        },
+        "customerType": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "CUSTOMER_TYPE_UNSPECIFIED",
+            "NEW",
+            "RETURNING",
+            "REENGAGED"
+          ]
+        },
+        "customerValueBucket": {
+          "type": "string",
+          "enum": [
+            "CUSTOMER_VALUE_BUCKET_UNSPECIFIED",
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    "PpidData": {
+      "id": "PpidData",
+      "type": "object",
+      "properties": {
+        "ppids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    },
+    "PairData": {
+      "properties": {
+        "pairIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "id": "PairData"
+    },
+    "IngestMobileDataStatus": {
+      "id": "IngestMobileDataStatus",
+      "properties": {
+        "mobileIdCount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "recordCount": {
+          "type": "string",
+          "format": "int64"
         }
       },
       "type": "object"
     },
+    "AudienceMember": {
+      "type": "object",
+      "properties": {
+        "userIdData": {
+          "$ref": "UserIdData"
+        },
+        "ppidData": {
+          "$ref": "PpidData"
+        },
+        "googleUserIdData": {
+          "$ref": "GoogleUserIdData"
+        },
+        "consent": {
+          "$ref": "Consent"
+        },
+        "mobileData": {
+          "$ref": "MobileData"
+        },
+        "destinationReferences": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "compositeData": {
+          "$ref": "CompositeData"
+        },
+        "userData": {
+          "$ref": "UserData"
+        },
+        "pairData": {
+          "$ref": "PairData"
+        },
+        "partnerProvidedIdData": {
+          "$ref": "PartnerProvidedIdData"
+        }
+      },
+      "id": "AudienceMember"
+    },
+    "RemovePartnerProvidedIdDataStatus": {
+      "properties": {
+        "partnerProvidedIdCount": {
+          "format": "int64",
+          "type": "string"
+        },
+        "recordCount": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "type": "object",
+      "id": "RemovePartnerProvidedIdDataStatus"
+    },
+    "Status": {
+      "type": "object",
+      "id": "Status",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "items": {
+            "additionalProperties": {
+              "type": "any",
+              "description": "Properties of the object. Contains field @type with type URL."
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "code": {
+          "format": "int32",
+          "type": "integer"
+        }
+      }
+    },
+    "IngestPpidDataStatus": {
+      "properties": {
+        "ppidCount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "recordCount": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "id": "IngestPpidDataStatus",
+      "type": "object"
+    },
+    "MarketingDataInsight": {
+      "type": "object",
+      "id": "MarketingDataInsight",
+      "properties": {
+        "dimension": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "AUDIENCE_INSIGHTS_DIMENSION_UNSPECIFIED",
+            "AUDIENCE_INSIGHTS_DIMENSION_UNKNOWN",
+            "AFFINITY_USER_INTEREST",
+            "IN_MARKET_USER_INTEREST",
+            "AGE_RANGE",
+            "GENDER"
+          ]
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "MarketingDataInsightsAttribute"
+          }
+        }
+      }
+    },
+    "IngestPairDataStatus": {
+      "id": "IngestPairDataStatus",
+      "properties": {
+        "pairIdCount": {
+          "format": "int64",
+          "type": "string"
+        },
+        "recordCount": {
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MobileIdInfo": {
+      "properties": {
+        "keySpace": {
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "KEY_SPACE_UNSPECIFIED",
+            "IOS",
+            "ANDROID"
+          ]
+        },
+        "appId": {
+          "type": "string"
+        },
+        "dataSourceType": {
+          "type": "string",
+          "enum": [
+            "DATA_SOURCE_TYPE_UNSPECIFIED",
+            "DATA_SOURCE_TYPE_FIRST_PARTY",
+            "DATA_SOURCE_TYPE_THIRD_PARTY_CREDIT_BUREAU",
+            "DATA_SOURCE_TYPE_THIRD_PARTY_VOTER_FILE",
+            "DATA_SOURCE_TYPE_THIRD_PARTY_PARTNER_DATA"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      },
+      "type": "object",
+      "id": "MobileIdInfo"
+    },
+    "MobileData": {
+      "id": "MobileData",
+      "type": "object",
+      "properties": {
+        "mobileIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    },
+    "UserIdData": {
+      "id": "UserIdData",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        }
+      }
+    },
+    "IngestedUserListInfo": {
+      "properties": {
+        "uploadKeyTypes": {
+          "items": {
+            "enumDescriptions": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "type": "string",
+            "enum": [
+              "UPLOAD_KEY_TYPE_UNSPECIFIED",
+              "CONTACT_ID",
+              "MOBILE_ID",
+              "USER_ID",
+              "PAIR_ID",
+              "PSEUDONYMOUS_ID"
+            ]
+          },
+          "type": "array"
+        },
+        "pairIdInfo": {
+          "$ref": "PairIdInfo"
+        },
+        "mobileIdInfo": {
+          "$ref": "MobileIdInfo"
+        },
+        "userIdInfo": {
+          "$ref": "UserIdInfo"
+        },
+        "contactIdInfo": {
+          "$ref": "ContactIdInfo"
+        },
+        "partnerAudienceInfo": {
+          "$ref": "PartnerAudienceInfo"
+        },
+        "pseudonymousIdInfo": {
+          "$ref": "PseudonymousIdInfo"
+        }
+      },
+      "type": "object",
+      "id": "IngestedUserListInfo"
+    },
+    "ContactIdInfo": {
+      "properties": {
+        "dataSourceType": {
+          "type": "string",
+          "enum": [
+            "DATA_SOURCE_TYPE_UNSPECIFIED",
+            "DATA_SOURCE_TYPE_FIRST_PARTY",
+            "DATA_SOURCE_TYPE_THIRD_PARTY_CREDIT_BUREAU",
+            "DATA_SOURCE_TYPE_THIRD_PARTY_VOTER_FILE",
+            "DATA_SOURCE_TYPE_THIRD_PARTY_PARTNER_DATA"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "matchRatePercentage": {
+          "readOnly": true,
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "type": "object",
+      "id": "ContactIdInfo"
+    },
+    "CustomVariable": {
+      "type": "object",
+      "id": "CustomVariable",
+      "properties": {
+        "destinationReferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variable": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "RemoveMobileDataStatus": {
+      "id": "RemoveMobileDataStatus",
+      "type": "object",
+      "properties": {
+        "recordCount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "mobileIdCount": {
+          "format": "int64",
+          "type": "string"
+        }
+      }
+    },
+    "IngestPartnerProvidedIdDataStatus": {
+      "type": "object",
+      "properties": {
+        "partnerProvidedIdCount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "recordCount": {
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "id": "IngestPartnerProvidedIdDataStatus"
+    },
+    "RemoveUsersRequest": {
+      "properties": {
+        "userData": {
+          "items": {
+            "$ref": "UserData"
+          },
+          "type": "array"
+        },
+        "encoding": {
+          "type": "string",
+          "enum": [
+            "ENCODING_UNSPECIFIED",
+            "HEX",
+            "BASE64"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "encryptionInfo": {
+          "$ref": "EncryptionInfo"
+        },
+        "destinations": {
+          "items": {
+            "$ref": "Destination"
+          },
+          "type": "array"
+        },
+        "validateOnly": {
+          "type": "boolean"
+        }
+      },
+      "type": "object",
+      "id": "RemoveUsersRequest"
+    },
+    "IngestUserIdDataStatus": {
+      "id": "IngestUserIdDataStatus",
+      "type": "object",
+      "properties": {
+        "recordCount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "userIdCount": {
+          "format": "int64",
+          "type": "string"
+        }
+      }
+    },
+    "UserData": {
+      "id": "UserData",
+      "properties": {
+        "userIdentifiers": {
+          "items": {
+            "$ref": "UserIdentifier"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "DeviceInfo": {
+      "properties": {
+        "brand": {
+          "type": "string"
+        },
+        "userAgent": {
+          "type": "string"
+        },
+        "languageCode": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "operatingSystem": {
+          "type": "string"
+        },
+        "screenWidth": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "ipAddress": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "screenHeight": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "browser": {
+          "type": "string"
+        },
+        "browserVersion": {
+          "type": "string"
+        },
+        "operatingSystemVersion": {
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "id": "DeviceInfo"
+    },
+    "TargetNetworkInfo": {
+      "properties": {
+        "eligibleForDisplay": {
+          "type": "boolean",
+          "readOnly": true
+        },
+        "eligibleForSearch": {
+          "type": "boolean"
+        }
+      },
+      "id": "TargetNetworkInfo",
+      "type": "object"
+    },
+    "SizeInfo": {
+      "id": "SizeInfo",
+      "type": "object",
+      "properties": {
+        "searchNetworkMembersCount": {
+          "readOnly": true,
+          "format": "int64",
+          "type": "string"
+        },
+        "youtubeMembersCount": {
+          "type": "string",
+          "format": "int64",
+          "readOnly": true
+        },
+        "displayNetworkMembersCount": {
+          "readOnly": true,
+          "format": "int64",
+          "type": "string"
+        },
+        "gmailMembersCount": {
+          "readOnly": true,
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "UserIdInfo": {
+      "properties": {
+        "dataSourceType": {
+          "type": "string",
+          "enum": [
+            "DATA_SOURCE_TYPE_UNSPECIFIED",
+            "DATA_SOURCE_TYPE_FIRST_PARTY",
+            "DATA_SOURCE_TYPE_THIRD_PARTY_CREDIT_BUREAU",
+            "DATA_SOURCE_TYPE_THIRD_PARTY_VOTER_FILE",
+            "DATA_SOURCE_TYPE_THIRD_PARTY_PARTNER_DATA"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      },
+      "type": "object",
+      "id": "UserIdInfo"
+    },
+    "GoogleUserIdData": {
+      "id": "GoogleUserIdData",
+      "type": "object",
+      "properties": {
+        "googleUserIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "AdEvent": {
+      "type": "object",
+      "properties": {
+        "platformTypeString": {
+          "type": "string"
+        },
+        "medium": {
+          "type": "string"
+        },
+        "eventId": {
+          "type": "string"
+        },
+        "targetingType": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "TARGETING_TYPE_UNSPECIFIED",
+            "TARGETING_TYPE_AUDIENCE",
+            "TARGETING_TYPE_CONTEXTUAL",
+            "TARGETING_TYPE_DEMOGRAPHIC",
+            "TARGETING_TYPE_DEVICE",
+            "TARGETING_TYPE_GEO",
+            "TARGETING_TYPE_INTEREST",
+            "TARGETING_TYPE_PURCHASE_INTENT",
+            "TARGETING_TYPE_REMARKETING"
+          ]
+        },
+        "mobileDeviceId": {
+          "type": "string"
+        },
+        "measurementAllowed": {
+          "type": "boolean"
+        },
+        "platformType": {
+          "type": "string",
+          "enum": [
+            "PLATFORM_TYPE_UNSPECIFIED",
+            "PLATFORM_TYPE_MOBILE",
+            "PLATFORM_TYPE_DESKTOP",
+            "PLATFORM_TYPE_CTV",
+            "PLATFORM_TYPE_PHONE",
+            "PLATFORM_TYPE_TABLET"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "eventSubtypeString": {
+          "type": "string"
+        },
+        "ipAddress": {
+          "type": "string"
+        },
+        "regionCode": {
+          "type": "string"
+        },
+        "adTypeString": {
+          "type": "string"
+        },
+        "adHeight": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "deviceInfo": {
+          "$ref": "DeviceInfo"
+        },
+        "userData": {
+          "$ref": "UserData"
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "PLATFORM_UNSPECIFIED",
+            "PLATFORM_IOS",
+            "PLATFORM_ANDROID",
+            "PLATFORM_WEB"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "adFormatString": {
+          "type": "string"
+        },
+        "adWidth": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "adFormat": {
+          "type": "string",
+          "enum": [
+            "AD_FORMAT_UNSPECIFIED",
+            "AD_FORMAT_AR",
+            "AD_FORMAT_AUDIO",
+            "AD_FORMAT_BANNER",
+            "AD_FORMAT_BUMPER",
+            "AD_FORMAT_CAROUSEL",
+            "AD_FORMAT_COLLECTION",
+            "AD_FORMAT_IMAGE",
+            "AD_FORMAT_INTERACTIVE",
+            "AD_FORMAT_INTERSTITIAL",
+            "AD_FORMAT_IN_FEED",
+            "AD_FORMAT_IN_STREAM",
+            "AD_FORMAT_IN_STREAM_SKIPPABLE",
+            "AD_FORMAT_IN_STREAM_NON_SKIPPABLE",
+            "AD_FORMAT_NATIVE",
+            "AD_FORMAT_SHORTS",
+            "AD_FORMAT_STORY",
+            "AD_FORMAT_SPONSORED",
+            "AD_FORMAT_VIDEO"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "adPlacementString": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "google-datetime"
+        },
+        "viewabilityInfo": {
+          "$ref": "ViewabilityInfo"
+        },
+        "adType": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "AD_TYPE_UNSPECIFIED",
+            "AD_TYPE_DISPLAY",
+            "AD_TYPE_TEXT",
+            "AD_TYPE_IMAGE",
+            "AD_TYPE_RICH_MEDIA",
+            "AD_TYPE_HTML",
+            "AD_TYPE_AUDIO",
+            "AD_TYPE_VIDEO"
+          ]
+        },
+        "targetingTypeString": {
+          "type": "string"
+        },
+        "campaignName": {
+          "type": "string"
+        },
+        "adId": {
+          "type": "string"
+        },
+        "eventSubtype": {
+          "type": "string",
+          "enum": [
+            "EVENT_SUBTYPE_UNSPECIFIED",
+            "EVENT_SUBTYPE_IMPRESSION",
+            "EVENT_SUBTYPE_ENGAGED_VIEW",
+            "EVENT_SUBTYPE_ONSITE_CLICK",
+            "EVENT_SUBTYPE_OUTBOUND_CLICK"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "advertiserId": {
+          "type": "string"
+        },
+        "adPlacement": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "AD_PLACEMENT_UNSPECIFIED",
+            "AD_PLACEMENT_DISCOVER",
+            "AD_PLACEMENT_FEED",
+            "AD_PLACEMENT_FOOTER",
+            "AD_PLACEMENT_HEADER",
+            "AD_PLACEMENT_HOME",
+            "AD_PLACEMENT_IN_CONTENT",
+            "AD_PLACEMENT_PROMOTED",
+            "AD_PLACEMENT_SEARCH",
+            "AD_PLACEMENT_STORY"
+          ]
+        },
+        "attributionHint": {
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "ATTRIBUTION_HINT_UNSPECIFIED",
+            "ATTRIBUTION_HINT_CONVERTED",
+            "ATTRIBUTION_HINT_NOT_CONVERTED"
+          ]
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "EVENT_TYPE_UNSPECIFIED",
+            "EVENT_TYPE_VIEW",
+            "EVENT_TYPE_CLICK"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "campaignId": {
+          "type": "string"
+        },
+        "adGroupId": {
+          "type": "string"
+        },
+        "platformString": {
+          "type": "string"
+        }
+      },
+      "id": "AdEvent"
+    },
+    "ListUserListGlobalLicenseCustomerInfosResponse": {
+      "type": "object",
+      "properties": {
+        "userListGlobalLicenseCustomerInfos": {
+          "items": {
+            "$ref": "UserListGlobalLicenseCustomerInfo"
+          },
+          "type": "array"
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      },
+      "id": "ListUserListGlobalLicenseCustomerInfosResponse"
+    },
+    "IpData": {
+      "id": "IpData",
+      "type": "object",
+      "properties": {
+        "observeEndTime": {
+          "type": "string",
+          "format": "google-datetime"
+        },
+        "observeStartTime": {
+          "type": "string",
+          "format": "google-datetime"
+        },
+        "ipAddress": {
+          "type": "string"
+        }
+      }
+    },
+    "PartnerProvidedIdData": {
+      "id": "PartnerProvidedIdData",
+      "properties": {
+        "partnerProvidedIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "type": "object"
+    },
+    "ErrorInfo": {
+      "id": "ErrorInfo",
+      "properties": {
+        "errorCounts": {
+          "items": {
+            "$ref": "ErrorCount"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "UserIdentifier": {
+      "id": "UserIdentifier",
+      "properties": {
+        "emailAddress": {
+          "type": "string"
+        },
+        "address": {
+          "$ref": "AddressInfo"
+        },
+        "phoneNumber": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UserList": {
+      "type": "object",
+      "id": "UserList",
+      "properties": {
+        "targetNetworkInfo": {
+          "$ref": "TargetNetworkInfo"
+        },
+        "closingReason": {
+          "type": "string",
+          "enum": [
+            "CLOSING_REASON_UNSPECIFIED",
+            "UNUSED"
+          ],
+          "readOnly": true,
+          "enumDescriptions": [
+            "",
+            ""
+          ]
+        },
+        "membershipDuration": {
+          "format": "google-duration",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "accountAccessStatus": {
+          "type": "string",
+          "enum": [
+            "ACCESS_STATUS_UNSPECIFIED",
+            "ENABLED",
+            "DISABLED"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "id": {
+          "format": "int64",
+          "readOnly": true,
+          "type": "string"
+        },
+        "sizeInfo": {
+          "readOnly": true,
+          "$ref": "SizeInfo"
+        },
+        "integrationCode": {
+          "type": "string"
+        },
+        "ingestedUserListInfo": {
+          "$ref": "IngestedUserListInfo"
+        },
+        "accessReason": {
+          "readOnly": true,
+          "type": "string",
+          "enum": [
+            "ACCESS_REASON_UNSPECIFIED",
+            "OWNED",
+            "SHARED",
+            "LICENSED",
+            "SUBSCRIBED",
+            "AFFILIATED"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "membershipStatus": {
+          "type": "string",
+          "enum": [
+            "MEMBERSHIP_STATUS_UNSPECIFIED",
+            "OPEN",
+            "CLOSED"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "readOnly": {
+          "type": "boolean",
+          "readOnly": true
+        }
+      }
+    },
+    "PartnerLink": {
+      "type": "object",
+      "properties": {
+        "partnerAccount": {
+          "$ref": "ProductAccount"
+        },
+        "partnerLinkId": {
+          "readOnly": true,
+          "type": "string"
+        },
+        "partnerCustomerAccount": {
+          "$ref": "PartnerCustomerAccount"
+        },
+        "owningAccount": {
+          "$ref": "ProductAccount"
+        },
+        "featureSet": {
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "FEATURE_SET_UNSPECIFIED",
+            "FEATURE_SET_AUDIENCE_AND_EVENT_MANAGEMENT",
+            "FEATURE_SET_AD_EVENT_MANAGEMENT"
+          ]
+        },
+        "partnerLinkMetadata": {
+          "$ref": "PartnerLinkMetadata"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "id": "PartnerLink"
+    },
+    "PairIdInfo": {
+      "type": "object",
+      "properties": {
+        "cleanRoomIdentifier": {
+          "type": "string"
+        },
+        "matchRatePercentage": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "publisherName": {
+          "type": "string"
+        },
+        "advertiserIdentifierCount": {
+          "format": "int64",
+          "type": "string"
+        },
+        "publisherId": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "id": "PairIdInfo"
+    },
+    "ExperimentalField": {
+      "id": "ExperimentalField",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        }
+      }
+    },
+    "IngestEventsStatus": {
+      "id": "IngestEventsStatus",
+      "properties": {
+        "recordCount": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "type": "object"
+    },
+    "PartnerMatchCampaign": {
+      "properties": {
+        "campaignId": {
+          "format": "int64",
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        }
+      },
+      "id": "PartnerMatchCampaign",
+      "type": "object"
+    },
+    "RetrievePartnerMatchReportResponse": {
+      "properties": {
+        "nextPageToken": {
+          "type": "string"
+        },
+        "partnerMatchReportEntries": {
+          "items": {
+            "$ref": "PartnerMatchReportEntry"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "id": "RetrievePartnerMatchReportResponse"
+    },
+    "GcpWrappedKeyInfo": {
+      "type": "object",
+      "id": "GcpWrappedKeyInfo",
+      "properties": {
+        "encryptedDek": {
+          "type": "string"
+        },
+        "kekUri": {
+          "type": "string"
+        },
+        "wipProvider": {
+          "type": "string"
+        },
+        "keyType": {
+          "type": "string",
+          "enum": [
+            "KEY_TYPE_UNSPECIFIED",
+            "XCHACHA20_POLY1305"
+          ],
+          "enumDescriptions": [
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    "ItemCustomVariable": {
+      "id": "ItemCustomVariable",
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "destinationReferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variable": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SearchPartnerLinksResponse": {
+      "id": "SearchPartnerLinksResponse",
+      "type": "object",
+      "properties": {
+        "partnerLinks": {
+          "items": {
+            "$ref": "PartnerLink"
+          },
+          "type": "array"
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      }
+    },
+    "PartnerMatchReportEntry": {
+      "properties": {
+        "adGroup": {
+          "$ref": "PartnerMatchAdGroup"
+        },
+        "advertiserAccount": {
+          "$ref": "PartnerMatchAdvertiserAccount"
+        },
+        "impressionCount": {
+          "format": "int64",
+          "type": "string"
+        },
+        "userList": {
+          "$ref": "PartnerMatchUserList"
+        },
+        "dataFees": {
+          "$ref": "Money"
+        },
+        "lineItem": {
+          "$ref": "PartnerMatchLineItem"
+        },
+        "mediaCost": {
+          "$ref": "Money"
+        },
+        "campaign": {
+          "$ref": "PartnerMatchCampaign"
+        }
+      },
+      "id": "PartnerMatchReportEntry",
+      "type": "object"
+    },
+    "PartnerCustomerAccount": {
+      "properties": {
+        "accountId": {
+          "type": "string"
+        },
+        "accountName": {
+          "type": "string"
+        },
+        "accountType": {
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "id": "PartnerCustomerAccount"
+    },
+    "IngestUserDataStatus": {
+      "id": "IngestUserDataStatus",
+      "type": "object",
+      "properties": {
+        "userIdentifierCount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "uploadMatchRateRange": {
+          "type": "string",
+          "enum": [
+            "MATCH_RATE_RANGE_UNKNOWN",
+            "MATCH_RATE_RANGE_NOT_ELIGIBLE",
+            "MATCH_RATE_RANGE_LESS_THAN_20",
+            "MATCH_RATE_RANGE_20_TO_30",
+            "MATCH_RATE_RANGE_31_TO_40",
+            "MATCH_RATE_RANGE_41_TO_50",
+            "MATCH_RATE_RANGE_51_TO_60",
+            "MATCH_RATE_RANGE_61_TO_70",
+            "MATCH_RATE_RANGE_71_TO_80",
+            "MATCH_RATE_RANGE_81_TO_90",
+            "MATCH_RATE_RANGE_91_TO_100"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "recordCount": {
+          "format": "int64",
+          "type": "string"
+        }
+      }
+    },
     "ErrorCount": {
-      "description": "The error count for a given error reason.",
-      "id": "ErrorCount",
+      "type": "object",
       "properties": {
         "reason": {
-          "description": "The error reason of the failed records.",
+          "type": "string",
           "enum": [
             "PROCESSING_ERROR_REASON_UNSPECIFIED",
             "PROCESSING_ERROR_REASON_INVALID_CUSTOM_VARIABLE",
@@ -449,399 +1773,623 @@
             "PROCESSING_ERROR_REASON_INVALID_KEK",
             "PROCESSING_ERROR_REASON_WIP_AUTH_FAILED",
             "PROCESSING_ERROR_REASON_KEK_PERMISSION_DENIED",
+            "PROCESSING_ERROR_REASON_AWS_AUTH_FAILED",
             "PROCESSING_ERROR_REASON_USER_IDENTIFIER_DECRYPTION_ERROR",
-            "PROCESSING_ERROR_OPERATING_ACCOUNT_MISMATCH_FOR_AD_IDENTIFIER"
+            "PROCESSING_ERROR_OPERATING_ACCOUNT_MISMATCH_FOR_AD_IDENTIFIER",
+            "PROCESSING_ERROR_REASON_ONE_PER_CLICK_CONVERSION_ACTION_NOT_PERMITTED_WITH_BRAID",
+            "PROCESSING_ERROR_REASON_MATCH_ID_NOT_FOUND",
+            "PROCESSING_ERROR_REASON_USER_ID_NOT_FOUND_FOR_MATCH_ID",
+            "PROCESSING_ERROR_REASON_USER_ID_NOT_FOUND_FOR_GCLID",
+            "PROCESSING_ERROR_REASON_USER_ID_NOT_FOUND_FOR_DCLID",
+            "PROCESSING_ERROR_REASON_INVALID_AD_IDENTIFIERS",
+            "PROCESSING_ERROR_REASON_INVALID_MOBILE_ID_FORMAT",
+            "PROCESSING_ERROR_REASON_ORIGINAL_CONVERSIONS_NOT_FOUND",
+            "PROCESSING_ERROR_REASON_EVENT_ID_DECODE_ERROR",
+            "PROCESSING_ERROR_REASON_USER_ID_NOT_FOUND_FOR_IMPRESSION_ID",
+            "PROCESSING_ERROR_REASON_USER_ID_NOT_FOUND",
+            "PROCESSING_ERROR_REASON_CONVERSION_PRECEDES_CLICK",
+            "PROCESSING_ERROR_REASON_TOO_RECENT_CLICK",
+            "PROCESSING_ERROR_REASON_INVALID_CLICK",
+            "PROCESSING_ERROR_REASON_INVALID_OPERATING_ACCOUNT_FOR_CLICK",
+            "PROCESSING_ERROR_REASON_CLICK_NOT_FOUND",
+            "PROCESSING_ERROR_REASON_EXTERNAL_ATTRIBUTION_DATA_MISSING",
+            "PROCESSING_ERROR_REASON_DESTINATION_TOO_RECENTLY_CREATED",
+            "PROCESSING_ERROR_REASON_EXPIRED_CLICK",
+            "PROCESSING_ERROR_REASON_TOO_RECENT_CALL",
+            "PROCESSING_ERROR_REASON_EXPIRED_CALL",
+            "PROCESSING_ERROR_REASON_INVALID_CALL"
           ],
           "enumDescriptions": [
-            "The processing error reason is unknown.",
-            "The custom variable is invalid.",
-            "The status of the custom variable is not enabled.",
-            "The conversion is older than max supported age.",
-            "The ad user data is denied, either by the user or in the advertiser default settings.",
-            "Advertiser did not give 3P consent for the Ads core platform services.",
-            "The overall consent (determined from row level consent, request level consent, and account settings) could not be determined for this user",
-            "A conversion with the same GCLID and conversion time already exists in the system.",
-            "A conversion with the same order id and conversion action combination was already uploaded.",
-            "The gbraid could not be decoded.",
-            "The google click ID could not be decoded.",
-            "Merchant id contains non-digit characters.",
-            "The wbraid could not be decoded.",
-            "Internal error.",
-            "Enhanced conversions terms are not signed in the destination account.",
-            "The event is invalid.",
-            "The matched transactions are less than the minimum threshold.",
-            "The transactions are less than the minimum threshold.",
-            "The event has format error.",
-            "The event has a decryption error.",
-            "The DEK failed to be decrypted.",
-            "The WIP is formatted incorrectly or the WIP does not exist.",
-            "The KEK cannot decrypt data because it is the wrong KEK, or it does not exist.",
-            "The WIP could not be used because it was rejected by its attestation condition.",
-            "The system did not have the permissions needed to access the KEK.",
-            "Failed to decrypt the UserIdentifier data using the DEK.",
-            "The user attempted to ingest events with an ad identifier that isn't from the operating account's ads."
-          ],
-          "type": "string"
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         },
-        "recordCount": {
-          "description": "The count of records that failed to upload for a given reason.",
-          "format": "int64",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "ErrorInfo": {
-      "description": "Error counts for each type of error.",
-      "id": "ErrorInfo",
-      "properties": {
-        "errorCounts": {
-          "description": "A list of errors and counts per error reason. May not be populated in all cases.",
+        "recordIndices": {
           "items": {
-            "$ref": "ErrorCount"
+            "type": "integer",
+            "format": "int32"
           },
           "type": "array"
+        },
+        "recordCount": {
+          "type": "string",
+          "format": "int64"
         }
       },
-      "type": "object"
+      "id": "ErrorCount"
     },
-    "Event": {
-      "description": "An event representing a user interaction with an advertiser's website or app.",
-      "id": "Event",
+    "Item": {
+      "type": "object",
+      "id": "Item",
       "properties": {
-        "adIdentifiers": {
-          "$ref": "AdIdentifiers",
-          "description": "Optional. Identifiers and other information used to match the conversion event with other online activity (such as ad clicks)."
+        "unitPrice": {
+          "type": "number",
+          "format": "double"
         },
-        "cartData": {
-          "$ref": "CartData",
-          "description": "Optional. Information about the transaction and items associated with the event."
-        },
-        "consent": {
-          "$ref": "Consent",
-          "description": "Optional. Information about whether the associated user has provided different types of consent."
+        "merchantId": {
+          "type": "string"
         },
         "conversionValue": {
-          "description": "Optional. The conversion value associated with the event, for value-based conversions.",
-          "format": "double",
-          "type": "number"
+          "type": "number",
+          "format": "double"
         },
-        "currency": {
-          "description": "Optional. The currency code associated with all monetary values within this event.",
+        "merchantProductId": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "string",
+          "format": "int64"
+        },
+        "itemId": {
+          "type": "string"
+        },
+        "merchantFeedLanguageCode": {
           "type": "string"
         },
         "customVariables": {
-          "description": "Optional. Additional key/value pair information to send to the conversion containers (conversion action or FL activity).",
           "items": {
-            "$ref": "CustomVariable"
+            "$ref": "ItemCustomVariable"
           },
           "type": "array"
         },
-        "destinationReferences": {
-          "description": "Optional. Reference string used to determine the destination. If empty, the event will be sent to all destinations in the request.",
+        "additionalItemParameters": {
           "items": {
-            "type": "string"
+            "$ref": "ItemParameter"
           },
           "type": "array"
         },
-        "eventDeviceInfo": {
-          "$ref": "DeviceInfo",
-          "description": "Optional. Information gathered about the device being used (if any) when the event happened."
+        "merchantFeedLabel": {
+          "type": "string"
+        }
+      }
+    },
+    "IngestUsersRequest": {
+      "type": "object",
+      "id": "IngestUsersRequest",
+      "properties": {
+        "validateOnly": {
+          "type": "boolean"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "$ref": "Destination"
+          }
+        },
+        "users": {
+          "items": {
+            "$ref": "User"
+          },
+          "type": "array"
+        },
+        "encryptionInfo": {
+          "$ref": "EncryptionInfo"
+        },
+        "encoding": {
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "ENCODING_UNSPECIFIED",
+            "HEX",
+            "BASE64"
+          ]
+        }
+      }
+    },
+    "IngestAdEventsRequest": {
+      "type": "object",
+      "properties": {
+        "adEvents": {
+          "type": "array",
+          "items": {
+            "$ref": "AdEvent"
+          }
+        },
+        "validateOnly": {
+          "deprecated": true,
+          "type": "boolean"
+        },
+        "encryptionInfo": {
+          "$ref": "EncryptionInfo"
+        }
+      },
+      "id": "IngestAdEventsRequest"
+    },
+    "UserListDirectLicense": {
+      "id": "UserListDirectLicense",
+      "properties": {
+        "clientAccountType": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_UNKNOWN",
+            "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_GOOGLE_ADS",
+            "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_DISPLAY_VIDEO_PARTNER",
+            "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_DISPLAY_VIDEO_ADVERTISER",
+            "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_GOOGLE_AD_MANAGER_AUDIENCE_LINK"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "USER_LIST_LICENSE_STATUS_UNSPECIFIED",
+            "USER_LIST_LICENSE_STATUS_ENABLED",
+            "USER_LIST_LICENSE_STATUS_DISABLED"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "historicalPricings": {
+          "type": "array",
+          "readOnly": true,
+          "items": {
+            "$ref": "UserListLicensePricing"
+          }
+        },
+        "pricing": {
+          "$ref": "UserListLicensePricing"
+        },
+        "name": {
+          "type": "string"
+        },
+        "userListDisplayName": {
+          "type": "string",
+          "readOnly": true
+        },
+        "metrics": {
+          "$ref": "UserListLicenseMetrics",
+          "readOnly": true
+        },
+        "userListId": {
+          "type": "string",
+          "format": "int64"
+        },
+        "clientAccountId": {
+          "type": "string",
+          "format": "int64"
+        },
+        "clientAccountDisplayName": {
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "EventParameter": {
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "parameterName": {
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "id": "EventParameter"
+    },
+    "IngestAudienceMembersStatus": {
+      "id": "IngestAudienceMembersStatus",
+      "type": "object",
+      "properties": {
+        "googleUserIdDataIngestionStatus": {
+          "$ref": "IngestGoogleUserIdDataStatus"
+        },
+        "pairDataIngestionStatus": {
+          "$ref": "IngestPairDataStatus"
+        },
+        "ppidDataIngestionStatus": {
+          "$ref": "IngestPpidDataStatus"
+        },
+        "userDataIngestionStatus": {
+          "$ref": "IngestUserDataStatus"
+        },
+        "compositeDataIngestionStatus": {
+          "$ref": "IngestCompositeDataStatus"
+        },
+        "mobileDataIngestionStatus": {
+          "$ref": "IngestMobileDataStatus"
+        },
+        "userIdDataIngestionStatus": {
+          "$ref": "IngestUserIdDataStatus"
+        },
+        "partnerProvidedIdDataIngestionStatus": {
+          "$ref": "IngestPartnerProvidedIdDataStatus"
+        }
+      }
+    },
+    "IngestUsersResponse": {
+      "id": "IngestUsersResponse",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        }
+      }
+    },
+    "RemovePpidDataStatus": {
+      "type": "object",
+      "id": "RemovePpidDataStatus",
+      "properties": {
+        "ppidCount": {
+          "format": "int64",
+          "type": "string"
+        },
+        "recordCount": {
+          "format": "int64",
+          "type": "string"
+        }
+      }
+    },
+    "IngestEventsResponse": {
+      "properties": {
+        "fieldWarnings": {
+          "items": {
+            "$ref": "FieldWarning"
+          },
+          "type": "array"
+        },
+        "requestId": {
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "id": "IngestEventsResponse"
+    },
+    "Event": {
+      "id": "Event",
+      "type": "object",
+      "properties": {
+        "eventTimestamp": {
+          "format": "google-datetime",
+          "type": "string"
+        },
+        "clientId": {
+          "type": "string"
+        },
+        "conversionValue": {
+          "type": "number",
+          "format": "double"
+        },
+        "appInstanceId": {
+          "type": "string"
         },
         "eventSource": {
-          "description": "Optional. Signal for where the event happened (web, app, in-store, etc.).",
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
           "enum": [
             "EVENT_SOURCE_UNSPECIFIED",
             "WEB",
             "APP",
             "IN_STORE",
             "PHONE",
+            "MESSAGE",
             "OTHER"
-          ],
-          "enumDescriptions": [
-            "Unspecified EventSource. Should never be used.",
-            "The event was generated from a web browser.",
-            "The event was generated from an app.",
-            "The event was generated from an in-store transaction.",
-            "The event was generated from a phone call.",
-            "The event was generated from other sources."
-          ],
+          ]
+        },
+        "customVariables": {
+          "items": {
+            "$ref": "CustomVariable"
+          },
+          "type": "array"
+        },
+        "adIdentifiers": {
+          "$ref": "AdIdentifiers"
+        },
+        "userProperties": {
+          "$ref": "UserProperties"
+        },
+        "additionalEventParameters": {
+          "items": {
+            "$ref": "EventParameter"
+          },
+          "type": "array"
+        },
+        "conversionCount": {
+          "type": "number",
+          "format": "double"
+        },
+        "userId": {
           "type": "string"
         },
-        "eventTimestamp": {
-          "description": "Required. The time the event occurred.",
+        "eventDeviceInfo": {
+          "$ref": "DeviceInfo"
+        },
+        "thirdPartyUserData": {
+          "$ref": "UserData"
+        },
+        "transactionId": {
+          "type": "string"
+        },
+        "eventLocation": {
+          "$ref": "EventLocation"
+        },
+        "destinationReferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lastUpdatedTimestamp": {
           "format": "google-datetime",
           "type": "string"
         },
+        "currency": {
+          "type": "string"
+        },
+        "callInfo": {
+          "$ref": "CallInfo"
+        },
         "experimentalFields": {
-          "description": "Optional. A list of key/value pairs for experimental fields that may eventually be promoted to be part of the API.",
           "items": {
             "$ref": "ExperimentalField"
           },
           "type": "array"
         },
-        "lastUpdatedTimestamp": {
-          "description": "Optional. The last time the event was updated.",
-          "format": "google-datetime",
-          "type": "string"
+        "consent": {
+          "$ref": "Consent"
         },
-        "transactionId": {
-          "description": "Optional. The unique identifier for this event. Required for conversions using multiple data sources.",
+        "eventName": {
           "type": "string"
         },
         "userData": {
-          "$ref": "UserData",
-          "description": "Optional. Pieces of user provided data, representing the user the event is associated with."
+          "$ref": "UserData"
         },
-        "userProperties": {
-          "$ref": "UserProperties",
-          "description": "Optional. Advertiser-assessed information about the user at the time that the event happened."
+        "cartData": {
+          "$ref": "CartData"
+        }
+      }
+    },
+    "ProductAccount": {
+      "id": "ProductAccount",
+      "type": "object",
+      "properties": {
+        "accountId": {
+          "type": "string"
+        },
+        "product": {
+          "type": "string",
+          "enum": [
+            "PRODUCT_UNSPECIFIED",
+            "GOOGLE_ADS",
+            "DISPLAY_VIDEO_PARTNER",
+            "DISPLAY_VIDEO_ADVERTISER",
+            "DATA_PARTNER"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "deprecated": true
+        },
+        "accountType": {
+          "type": "string",
+          "enum": [
+            "ACCOUNT_TYPE_UNSPECIFIED",
+            "GOOGLE_ADS",
+            "DISPLAY_VIDEO_PARTNER",
+            "DISPLAY_VIDEO_ADVERTISER",
+            "DATA_PARTNER",
+            "GOOGLE_ANALYTICS_PROPERTY",
+            "GOOGLE_AD_MANAGER_AUDIENCE_LINK",
+            "FLOODLIGHT_CONFIG",
+            "GOOGLE_AD_MANAGER"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    "PartnerMatchAdGroup": {
+      "id": "PartnerMatchAdGroup",
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "adGroupId": {
+          "format": "int64",
+          "type": "string"
         }
       },
       "type": "object"
     },
-    "ExperimentalField": {
-      "description": "Experimental field representing unofficial fields.",
-      "id": "ExperimentalField",
+    "Empty": {
+      "type": "object",
+      "properties": {},
+      "id": "Empty"
+    },
+    "ItemParameter": {
       "properties": {
-        "field": {
-          "description": "Optional. The name of the field to use.",
-          "type": "string"
-        },
         "value": {
-          "description": "Optional. The value the field to set.",
+          "type": "string"
+        },
+        "parameterName": {
           "type": "string"
         }
       },
+      "id": "ItemParameter",
       "type": "object"
     },
-    "GcpWrappedKeyInfo": {
-      "description": "Information about the Google Cloud Platform wrapped key.",
-      "id": "GcpWrappedKeyInfo",
+    "WarningInfo": {
       "properties": {
-        "encryptedDek": {
-          "description": "Required. The base64 encoded encrypted data encryption key.",
-          "type": "string"
-        },
-        "kekUri": {
-          "description": "Required. Google Cloud Platform [Cloud Key Management Service resource ID](//cloud.google.com/kms/docs/getting-resource-ids). Should be in the format of \"projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key}\".",
-          "type": "string"
-        },
-        "keyType": {
-          "description": "Required. The type of algorithm used to encrypt the data.",
-          "enum": [
-            "KEY_TYPE_UNSPECIFIED",
-            "XCHACHA20_POLY1305"
-          ],
-          "enumDescriptions": [
-            "Unspecified key type. Should never be used.",
-            "Algorithm XChaCha20-Poly1305"
-          ],
-          "type": "string"
-        },
-        "wipProvider": {
-          "description": "Required. The [Workload Identity](//cloud.google.com/iam/docs/workload-identity-federation) pool provider required to use KEK.",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "IngestAudienceMembersRequest": {
-      "description": "Request to upload audience members to the provided destinations. Returns an IngestAudienceMembersResponse.",
-      "id": "IngestAudienceMembersRequest",
-      "properties": {
-        "audienceMembers": {
-          "description": "Required. The list of users to send to the specified destinations. At most 10000 AudienceMember resources can be sent in a single request.",
+        "warningCounts": {
           "items": {
-            "$ref": "AudienceMember"
+            "$ref": "WarningCount"
           },
           "type": "array"
-        },
-        "consent": {
-          "$ref": "Consent",
-          "description": "Optional. Request-level consent to apply to all users in the request. User-level consent overrides request-level consent, and can be specified in each AudienceMember."
-        },
-        "destinations": {
-          "description": "Required. The list of destinations to send the audience members to.",
+        }
+      },
+      "type": "object",
+      "id": "WarningInfo"
+    },
+    "RemoveCompositeDataStatus": {
+      "id": "RemoveCompositeDataStatus",
+      "properties": {
+        "dataTypeCounts": {
+          "type": "array",
           "items": {
-            "$ref": "Destination"
-          },
-          "type": "array"
-        },
-        "encoding": {
-          "description": "Optional. Required for UserData uploads. The encoding type of the user identifiers. For hashed user identifiers, this is the encoding type of the hashed string. For encrypted hashed user identifiers, this is the encoding type of the outer encrypted string, but not necessarily the inner hashed string, meaning the inner hashed string could be encoded in a different way than the outer encrypted string. For non `UserData` uploads, this field is ignored.",
-          "enum": [
-            "ENCODING_UNSPECIFIED",
-            "HEX",
-            "BASE64"
-          ],
-          "enumDescriptions": [
-            "Unspecified Encoding type. Should never be used.",
-            "Hex encoding.",
-            "Base 64 encoding."
-          ],
-          "type": "string"
-        },
-        "encryptionInfo": {
-          "$ref": "EncryptionInfo",
-          "description": "Optional. Encryption information for UserData uploads. If not set, it's assumed that uploaded identifying information is hashed but not encrypted. For non `UserData` uploads, this field is ignored."
-        },
-        "termsOfService": {
-          "$ref": "TermsOfService",
-          "description": "Optional. The terms of service that the user has accepted/rejected."
-        },
-        "validateOnly": {
-          "description": "Optional. For testing purposes. If `true`, the request is validated but not executed. Only errors are returned, not results.",
-          "type": "boolean"
-        }
-      },
-      "type": "object"
-    },
-    "IngestAudienceMembersResponse": {
-      "description": "Response from the IngestAudienceMembersRequest.",
-      "id": "IngestAudienceMembersResponse",
-      "properties": {
-        "requestId": {
-          "description": "The auto-generated ID of the request.",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "IngestAudienceMembersStatus": {
-      "description": "The status of the ingest audience members request.",
-      "id": "IngestAudienceMembersStatus",
-      "properties": {
-        "mobileDataIngestionStatus": {
-          "$ref": "IngestMobileDataStatus",
-          "description": "The status of the mobile data ingestion to the destination."
-        },
-        "pairDataIngestionStatus": {
-          "$ref": "IngestPairDataStatus",
-          "description": "The status of the pair data ingestion to the destination."
-        },
-        "userDataIngestionStatus": {
-          "$ref": "IngestUserDataStatus",
-          "description": "The status of the user data ingestion to the destination."
-        }
-      },
-      "type": "object"
-    },
-    "IngestEventsRequest": {
-      "description": "Request to upload audience members to the provided destinations. Returns an IngestEventsResponse.",
-      "id": "IngestEventsRequest",
-      "properties": {
-        "consent": {
-          "$ref": "Consent",
-          "description": "Optional. Request-level consent to apply to all users in the request. User-level consent overrides request-level consent, and can be specified in each Event."
-        },
-        "destinations": {
-          "description": "Required. The list of destinations to send the events to.",
-          "items": {
-            "$ref": "Destination"
-          },
-          "type": "array"
-        },
-        "encoding": {
-          "description": "Optional. Required for UserData uploads. The encoding type of the user identifiers. For hashed user identifiers, this is the encoding type of the hashed string. For encrypted hashed user identifiers, this is the encoding type of the outer encrypted string, but not necessarily the inner hashed string, meaning the inner hashed string could be encoded in a different way than the outer encrypted string. For non `UserData` uploads, this field is ignored.",
-          "enum": [
-            "ENCODING_UNSPECIFIED",
-            "HEX",
-            "BASE64"
-          ],
-          "enumDescriptions": [
-            "Unspecified Encoding type. Should never be used.",
-            "Hex encoding.",
-            "Base 64 encoding."
-          ],
-          "type": "string"
-        },
-        "encryptionInfo": {
-          "$ref": "EncryptionInfo",
-          "description": "Optional. Encryption information for UserData uploads. If not set, it's assumed that uploaded identifying information is hashed but not encrypted. For non `UserData` uploads, this field is ignored."
-        },
-        "events": {
-          "description": "Required. The list of events to send to the specified destinations. At most 2000 Event resources can be sent in a single request.",
-          "items": {
-            "$ref": "Event"
-          },
-          "type": "array"
-        },
-        "validateOnly": {
-          "description": "Optional. For testing purposes. If `true`, the request is validated but not executed. Only errors are returned, not results.",
-          "type": "boolean"
-        }
-      },
-      "type": "object"
-    },
-    "IngestEventsResponse": {
-      "description": "Response from the IngestEventsRequest.",
-      "id": "IngestEventsResponse",
-      "properties": {
-        "requestId": {
-          "description": "The auto-generated ID of the request.",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "IngestEventsStatus": {
-      "description": "The status of the events ingestion to the destination.",
-      "id": "IngestEventsStatus",
-      "properties": {
-        "recordCount": {
-          "description": "The total count of events sent in the upload request. Includes all events in the request, regardless of whether they were successfully ingested or not.",
-          "format": "int64",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "IngestMobileDataStatus": {
-      "description": "The status of the mobile data ingestion to the destination containing stats related to the ingestion.",
-      "id": "IngestMobileDataStatus",
-      "properties": {
-        "mobileIdCount": {
-          "description": "The total count of mobile ids sent in the upload request for the destination. Includes all mobile ids in the request, regardless of whether they were successfully ingested or not.",
-          "format": "int64",
-          "type": "string"
+            "$ref": "DataTypeCount"
+          }
         },
         "recordCount": {
-          "description": "The total count of audience members sent in the upload request for the destination. Includes all audience members in the request, regardless of whether they were successfully ingested or not.",
           "format": "int64",
           "type": "string"
         }
       },
       "type": "object"
     },
-    "IngestPairDataStatus": {
-      "description": "The status of the pair data ingestion to the destination containing stats related to the ingestion.",
-      "id": "IngestPairDataStatus",
+    "PseudonymousIdInfo": {
       "properties": {
+        "syncStatus": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "readOnly": true,
+          "type": "string",
+          "enum": [
+            "SYNC_STATUS_UNSPECIFIED",
+            "CREATED",
+            "READY_FOR_USE",
+            "FAILED"
+          ]
+        },
+        "billableRecordCount": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "type": "object",
+      "id": "PseudonymousIdInfo"
+    },
+    "RemovePairDataStatus": {
+      "id": "RemovePairDataStatus",
+      "properties": {
+        "recordCount": {
+          "format": "int64",
+          "type": "string"
+        },
         "pairIdCount": {
-          "description": "The total count of pair ids sent in the upload request for the destination. Includes all pair ids in the request, regardless of whether they were successfully ingested or not.",
-          "format": "int64",
-          "type": "string"
-        },
-        "recordCount": {
-          "description": "The total count of audience members sent in the upload request for the destination. Includes all audience members in the request, regardless of whether they were successfully ingested or not.",
-          "format": "int64",
-          "type": "string"
+          "type": "string",
+          "format": "int64"
         }
       },
       "type": "object"
     },
-    "IngestUserDataStatus": {
-      "description": "The status of the user data ingestion to the destination containing stats related to the ingestion.",
-      "id": "IngestUserDataStatus",
+    "IngestCompositeDataStatus": {
+      "type": "object",
+      "id": "IngestCompositeDataStatus",
       "properties": {
-        "recordCount": {
-          "description": "The total count of audience members sent in the upload request for the destination. Includes all audience members in the request, regardless of whether they were successfully ingested or not.",
-          "format": "int64",
-          "type": "string"
+        "dataTypeCounts": {
+          "items": {
+            "$ref": "DataTypeCount"
+          },
+          "type": "array"
         },
         "uploadMatchRateRange": {
-          "description": "The match rate range of the upload.",
+          "type": "string",
           "enum": [
             "MATCH_RATE_RANGE_UNKNOWN",
             "MATCH_RATE_RANGE_NOT_ELIGIBLE",
@@ -856,411 +2404,603 @@
             "MATCH_RATE_RANGE_91_TO_100"
           ],
           "enumDescriptions": [
-            "The match rate range is unknown.",
-            "The match rate range is not eligible.",
-            "The match rate range is less than 20% (in the interval `[0, 20)`).",
-            "The match rate range is between 20% and 30% (in the interval `[20, 31)`).",
-            "The match rate range is between 31% and 40% (in the interval `[31, 41)`).",
-            "The match rate range is between 41% and 50% (in the interval `[41, 51)`).",
-            "The match rate range is between 51% and 60% (in the interval `[51, 61)`.",
-            "The match rate range is between 61% and 70% (in the interval `[61, 71)`).",
-            "The match rate range is between 71% and 80% (in the interval `[71, 81)`).",
-            "The match rate range is between 81% and 90% (in the interval `[81, 91)`).",
-            "The match rate range is between 91% and 100% (in the interval `[91, 100]`)."
-          ],
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "recordCount": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "Destination": {
+      "type": "object",
+      "properties": {
+        "loginAccount": {
+          "$ref": "ProductAccount"
+        },
+        "reference": {
           "type": "string"
         },
-        "userIdentifierCount": {
-          "description": "The total count of user identifiers sent in the upload request for the destination. Includes all user identifiers in the request, regardless of whether they were successfully ingested or not.",
-          "format": "int64",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "Item": {
-      "description": "Represents an item in the cart associated with the event.",
-      "id": "Item",
-      "properties": {
-        "merchantProductId": {
-          "description": "Optional. The product ID within the Merchant Center account.",
+        "linkedAccount": {
+          "$ref": "ProductAccount"
+        },
+        "productDestinationId": {
           "type": "string"
         },
-        "quantity": {
-          "description": "Optional. The number of this item associated with the event.",
-          "format": "int64",
-          "type": "string"
-        },
-        "unitPrice": {
-          "description": "Optional. The unit price excluding tax, shipping, and any transaction level discounts.",
-          "format": "double",
-          "type": "number"
+        "operatingAccount": {
+          "$ref": "ProductAccount"
         }
       },
-      "type": "object"
+      "id": "Destination"
     },
-    "MobileData": {
-      "description": "Mobile IDs for the audience. At least one mobile ID is required.",
-      "id": "MobileData",
-      "properties": {
-        "mobileIds": {
-          "description": "Required. The list of mobile device IDs (advertising ID/IDFA). At most 10 `mobileIds` can be provided in a single AudienceMember.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "PairData": {
-      "description": "[PAIR](//support.google.com/admanager/answer/15067908) IDs for the audience. At least one PAIR ID is required.",
-      "id": "PairData",
-      "properties": {
-        "pairIds": {
-          "description": "Required. Cleanroom-provided PII data, hashed with SHA256, and encrypted with an EC commutative cipher using publisher key for the [PAIR]((//support.google.com/admanager/answer/15067908)) user list. At most 10 `pairIds` can be provided in a single AudienceMember.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "ProductAccount": {
-      "description": "Represents a specific account.",
-      "id": "ProductAccount",
+    "PartnerMatchAdvertiserAccount": {
+      "id": "PartnerMatchAdvertiserAccount",
       "properties": {
         "accountId": {
-          "description": "Required. The ID of the account. For example, your Google Ads account ID.",
+          "type": "string"
+        },
+        "displayName": {
           "type": "string"
         },
         "accountType": {
-          "description": "Optional. The type of the account. For example, `GOOGLE_ADS`. Either `account_type` or the deprecated `product` is required. If both are set, the values must match.",
-          "enum": [
-            "ACCOUNT_TYPE_UNSPECIFIED",
-            "GOOGLE_ADS",
-            "DISPLAY_VIDEO_PARTNER",
-            "DISPLAY_VIDEO_ADVERTISER",
-            "DATA_PARTNER"
-          ],
-          "enumDescriptions": [
-            "Unspecified product. Should never be used.",
-            "Google Ads.",
-            "Display \u0026 Video 360 partner.",
-            "Display \u0026 Video 360 advertiser.",
-            "Data Partner."
-          ],
-          "type": "string"
-        },
-        "product": {
-          "deprecated": true,
-          "description": "Deprecated. Use `account_type` instead.",
-          "enum": [
-            "PRODUCT_UNSPECIFIED",
-            "GOOGLE_ADS",
-            "DISPLAY_VIDEO_PARTNER",
-            "DISPLAY_VIDEO_ADVERTISER",
-            "DATA_PARTNER"
-          ],
-          "enumDescriptions": [
-            "Unspecified product. Should never be used.",
-            "Google Ads.",
-            "Display \u0026 Video 360 partner.",
-            "Display \u0026 Video 360 advertiser.",
-            "Data Partner."
-          ],
           "type": "string"
         }
       },
       "type": "object"
     },
-    "RemoveAudienceMembersRequest": {
-      "description": "Request to remove users from an audience in the provided destinations. Returns a RemoveAudienceMembersResponse.",
-      "id": "RemoveAudienceMembersRequest",
+    "PartnerLinkMetadata": {
       "properties": {
-        "audienceMembers": {
-          "description": "Required. The list of users to remove.",
+        "implicitAccounts": {
           "items": {
-            "$ref": "AudienceMember"
+            "$ref": "PartnerCustomerAccount"
           },
           "type": "array"
+        }
+      },
+      "id": "PartnerLinkMetadata",
+      "type": "object"
+    },
+    "Consent": {
+      "id": "Consent",
+      "type": "object",
+      "properties": {
+        "adPersonalization": {
+          "type": "string",
+          "enum": [
+            "CONSENT_STATUS_UNSPECIFIED",
+            "CONSENT_GRANTED",
+            "CONSENT_DENIED"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
         },
-        "destinations": {
-          "description": "Required. The list of destinations to remove the users from.",
+        "adUserData": {
+          "type": "string",
+          "enum": [
+            "CONSENT_STATUS_UNSPECIFIED",
+            "CONSENT_GRANTED",
+            "CONSENT_DENIED"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    "ListUserListGlobalLicensesResponse": {
+      "type": "object",
+      "id": "ListUserListGlobalLicensesResponse",
+      "properties": {
+        "userListGlobalLicenses": {
+          "type": "array",
           "items": {
-            "$ref": "Destination"
-          },
-          "type": "array"
+            "$ref": "UserListGlobalLicense"
+          }
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      }
+    },
+    "MarketingDataInsightsAttribute": {
+      "type": "object",
+      "properties": {
+        "ageRange": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "AGE_RANGE_UNSPECIFIED",
+            "AGE_RANGE_UNKNOWN",
+            "AGE_RANGE_18_24",
+            "AGE_RANGE_25_34",
+            "AGE_RANGE_35_44",
+            "AGE_RANGE_45_54",
+            "AGE_RANGE_55_64",
+            "AGE_RANGE_65_UP"
+          ]
+        },
+        "gender": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "GENDER_UNSPECIFIED",
+            "GENDER_UNKNOWN",
+            "GENDER_MALE",
+            "GENDER_FEMALE"
+          ]
+        },
+        "lift": {
+          "type": "number",
+          "format": "float"
+        },
+        "userInterestId": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "id": "MarketingDataInsightsAttribute"
+    },
+    "IngestAudienceMembersRequest": {
+      "properties": {
+        "termsOfService": {
+          "$ref": "TermsOfService"
         },
         "encoding": {
-          "description": "Optional. Required for UserData uploads. The encoding type of the user identifiers. Applies to only the outer encoding for encrypted user identifiers. For non `UserData` uploads, this field is ignored.",
+          "type": "string",
           "enum": [
             "ENCODING_UNSPECIFIED",
             "HEX",
             "BASE64"
           ],
           "enumDescriptions": [
-            "Unspecified Encoding type. Should never be used.",
-            "Hex encoding.",
-            "Base 64 encoding."
-          ],
-          "type": "string"
+            "",
+            "",
+            ""
+          ]
         },
-        "encryptionInfo": {
-          "$ref": "EncryptionInfo",
-          "description": "Optional. Encryption information for UserData uploads. If not set, it's assumed that uploaded identifying information is hashed but not encrypted. For non `UserData` uploads, this field is ignored."
+        "consent": {
+          "$ref": "Consent"
+        },
+        "destinations": {
+          "items": {
+            "$ref": "Destination"
+          },
+          "type": "array"
         },
         "validateOnly": {
-          "description": "Optional. For testing purposes. If `true`, the request is validated but not executed. Only errors are returned, not results.",
           "type": "boolean"
+        },
+        "encryptionInfo": {
+          "$ref": "EncryptionInfo"
+        },
+        "audienceMembers": {
+          "items": {
+            "$ref": "AudienceMember"
+          },
+          "type": "array"
         }
       },
+      "id": "IngestAudienceMembersRequest",
       "type": "object"
     },
-    "RemoveAudienceMembersResponse": {
-      "description": "Response from the RemoveAudienceMembersRequest.",
-      "id": "RemoveAudienceMembersResponse",
+    "UserProperty": {
+      "properties": {
+        "propertyName": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "id": "UserProperty"
+    },
+    "IngestAdEventsResponse": {
+      "type": "object",
+      "id": "IngestAdEventsResponse",
+      "properties": {}
+    },
+    "RemoveAudienceMembersRequest": {
+      "id": "RemoveAudienceMembersRequest",
+      "type": "object",
+      "properties": {
+        "audienceMembers": {
+          "items": {
+            "$ref": "AudienceMember"
+          },
+          "type": "array"
+        },
+        "encryptionInfo": {
+          "$ref": "EncryptionInfo"
+        },
+        "encoding": {
+          "type": "string",
+          "enum": [
+            "ENCODING_UNSPECIFIED",
+            "HEX",
+            "BASE64"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "validateOnly": {
+          "type": "boolean"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "$ref": "Destination"
+          }
+        }
+      }
+    },
+    "ViewabilityInfo": {
+      "type": "object",
+      "properties": {
+        "viewableDuration": {
+          "format": "google-duration",
+          "type": "string"
+        },
+        "mediaSkippable": {
+          "type": "boolean"
+        },
+        "viewType": {
+          "type": "string",
+          "enum": [
+            "VIEW_TYPE_UNSPECIFIED",
+            "VIEW_TYPE_MRC_VIEWED",
+            "VIEW_TYPE_MRC_RENDERED"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "mediaQuartile": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "MEDIA_QUARTILE_UNSPECIFIED",
+            "MEDIA_QUARTILE_START",
+            "MEDIA_QUARTILE_FIRST_QUARTILE",
+            "MEDIA_QUARTILE_MIDPOINT",
+            "MEDIA_QUARTILE_THIRD_QUARTILE",
+            "MEDIA_QUARTILE_COMPLETE"
+          ]
+        },
+        "mediaDuration": {
+          "format": "google-duration",
+          "type": "string"
+        },
+        "mediaVolumePercent": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "viewablePercent": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "playbackDuration": {
+          "format": "google-duration",
+          "type": "string"
+        }
+      },
+      "id": "ViewabilityInfo"
+    },
+    "RemoveUsersResponse": {
+      "id": "RemoveUsersResponse",
       "properties": {
         "requestId": {
-          "description": "The auto-generated ID of the request.",
           "type": "string"
         }
       },
       "type": "object"
+    },
+    "UserListGlobalLicenseCustomerInfo": {
+      "properties": {
+        "historicalPricings": {
+          "type": "array",
+          "readOnly": true,
+          "items": {
+            "$ref": "UserListLicensePricing"
+          }
+        },
+        "clientAccountDisplayName": {
+          "type": "string",
+          "readOnly": true
+        },
+        "metrics": {
+          "readOnly": true,
+          "$ref": "UserListLicenseMetrics"
+        },
+        "pricing": {
+          "$ref": "UserListLicensePricing",
+          "readOnly": true
+        },
+        "licenseType": {
+          "readOnly": true,
+          "type": "string",
+          "enum": [
+            "USER_LIST_GLOBAL_LICENSE_TYPE_UNSPECIFIED",
+            "USER_LIST_GLOBAL_LICENSE_TYPE_RESELLER",
+            "USER_LIST_GLOBAL_LICENSE_TYPE_DATA_MART_SELL_SIDE",
+            "USER_LIST_GLOBAL_LICENSE_TYPE_DATA_MART_BUY_SIDE"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "status": {
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "USER_LIST_LICENSE_STATUS_UNSPECIFIED",
+            "USER_LIST_LICENSE_STATUS_ENABLED",
+            "USER_LIST_LICENSE_STATUS_DISABLED"
+          ],
+          "readOnly": true
+        },
+        "clientAccountId": {
+          "format": "int64",
+          "type": "string",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string"
+        },
+        "clientAccountType": {
+          "type": "string",
+          "enum": [
+            "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_UNKNOWN",
+            "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_GOOGLE_ADS",
+            "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_DISPLAY_VIDEO_PARTNER",
+            "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_DISPLAY_VIDEO_ADVERTISER",
+            "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_GOOGLE_AD_MANAGER_AUDIENCE_LINK"
+          ],
+          "readOnly": true,
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "userListDisplayName": {
+          "type": "string",
+          "readOnly": true
+        },
+        "userListId": {
+          "readOnly": true,
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "id": "UserListGlobalLicenseCustomerInfo"
     },
     "RemoveAudienceMembersStatus": {
-      "description": "The status of the remove audience members request.",
+      "type": "object",
       "id": "RemoveAudienceMembersStatus",
       "properties": {
-        "mobileDataRemovalStatus": {
-          "$ref": "RemoveMobileDataStatus",
-          "description": "The status of the mobile data removal from the destination."
+        "ppidDataRemovalStatus": {
+          "$ref": "RemovePpidDataStatus"
         },
-        "pairDataRemovalStatus": {
-          "$ref": "RemovePairDataStatus",
-          "description": "The status of the pair data removal from the destination."
+        "userIdDataRemovalStatus": {
+          "$ref": "RemoveUserIdDataStatus"
+        },
+        "compositeDataRemovalStatus": {
+          "$ref": "RemoveCompositeDataStatus"
+        },
+        "mobileDataRemovalStatus": {
+          "$ref": "RemoveMobileDataStatus"
+        },
+        "googleUserIdDataRemovalStatus": {
+          "$ref": "RemoveGoogleUserIdDataStatus"
         },
         "userDataRemovalStatus": {
-          "$ref": "RemoveUserDataStatus",
-          "description": "The status of the user data removal from the destination."
-        }
-      },
-      "type": "object"
-    },
-    "RemoveMobileDataStatus": {
-      "description": "The status of the mobile data removal from the destination.",
-      "id": "RemoveMobileDataStatus",
-      "properties": {
-        "mobileIdCount": {
-          "description": "The total count of mobile Ids sent in the removal request. Includes all mobile ids in the request, regardless of whether they were successfully removed or not.",
-          "format": "int64",
-          "type": "string"
+          "$ref": "RemoveUserDataStatus"
         },
-        "recordCount": {
-          "description": "The total count of audience members sent in the removal request. Includes all audience members in the request, regardless of whether they were successfully removed or not.",
-          "format": "int64",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "RemovePairDataStatus": {
-      "description": "The status of the pair data removal from the destination.",
-      "id": "RemovePairDataStatus",
-      "properties": {
-        "pairIdCount": {
-          "description": "The total count of pair ids sent in the removal request. Includes all pair ids in the request, regardless of whether they were successfully removed or not.",
-          "format": "int64",
-          "type": "string"
+        "pairDataRemovalStatus": {
+          "$ref": "RemovePairDataStatus"
         },
-        "recordCount": {
-          "description": "The total count of audience members sent in the removal request. Includes all audience members in the request, regardless of whether they were successfully removed or not.",
-          "format": "int64",
+        "partnerProvidedIdDataRemovalStatus": {
+          "$ref": "RemovePartnerProvidedIdDataStatus"
+        }
+      }
+    },
+    "RemoveAllAudienceMembersStatus": {
+      "type": "object",
+      "id": "RemoveAllAudienceMembersStatus",
+      "properties": {}
+    },
+    "RemoveAudienceMembersResponse": {
+      "id": "RemoveAudienceMembersResponse",
+      "type": "object",
+      "properties": {
+        "requestId": {
           "type": "string"
         }
-      },
-      "type": "object"
+      }
     },
-    "RemoveUserDataStatus": {
-      "description": "The status of the user data removal from the destination.",
-      "id": "RemoveUserDataStatus",
+    "AddressInfo": {
+      "id": "AddressInfo",
       "properties": {
-        "recordCount": {
-          "description": "The total count of audience members sent in the removal request. Includes all audience members in the request, regardless of whether they were successfully removed or not.",
-          "format": "int64",
+        "regionCode": {
           "type": "string"
         },
-        "userIdentifierCount": {
-          "description": "The total count of user identifiers sent in the removal request. Includes all user identifiers in the request, regardless of whether they were successfully removed or not.",
-          "format": "int64",
+        "administrativeArea": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "addressLine": {
+          "type": "string"
+        },
+        "givenName": {
+          "type": "string"
+        },
+        "familyName": {
+          "type": "string"
+        },
+        "postalCode": {
           "type": "string"
         }
       },
       "type": "object"
     },
-    "RequestStatusPerDestination": {
-      "description": "A request status per destination.",
-      "id": "RequestStatusPerDestination",
+    "RemoveAllAudienceMembersRequest": {
       "properties": {
-        "audienceMembersIngestionStatus": {
-          "$ref": "IngestAudienceMembersStatus",
-          "description": "The status of the ingest audience members request."
-        },
-        "audienceMembersRemovalStatus": {
-          "$ref": "RemoveAudienceMembersStatus",
-          "description": "The status of the remove audience members request."
-        },
-        "destination": {
-          "$ref": "Destination",
-          "description": "A destination within a DM API request."
-        },
-        "errorInfo": {
-          "$ref": "ErrorInfo",
-          "description": "An error info error containing the error reason and error counts related to the upload."
-        },
-        "eventsIngestionStatus": {
-          "$ref": "IngestEventsStatus",
-          "description": "The status of the ingest events request."
-        },
-        "requestStatus": {
-          "description": "The request status of the destination.",
-          "enum": [
-            "REQUEST_STATUS_UNKNOWN",
-            "SUCCESS",
-            "PROCESSING",
-            "FAILED",
-            "PARTIAL_SUCCESS"
-          ],
-          "enumDescriptions": [
-            "The request status is unknown.",
-            "The request succeeded.",
-            "The request is processing.",
-            "The request failed.",
-            "The request partially succeeded."
-          ],
-          "type": "string"
-        },
-        "warningInfo": {
-          "$ref": "WarningInfo",
-          "description": "A warning info containing the warning reason and warning counts related to the upload."
-        }
-      },
-      "type": "object"
-    },
-    "RetrieveRequestStatusResponse": {
-      "description": "Response from the RetrieveRequestStatusRequest.",
-      "id": "RetrieveRequestStatusResponse",
-      "properties": {
-        "requestStatusPerDestination": {
-          "description": "A list of request statuses per destination. The order of the statuses matches the order of the destinations in the original request.",
+        "destinations": {
+          "type": "array",
           "items": {
-            "$ref": "RequestStatusPerDestination"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "TermsOfService": {
-      "description": "The terms of service that the user has accepted/rejected.",
-      "id": "TermsOfService",
-      "properties": {
-        "customerMatchTermsOfServiceStatus": {
-          "description": "Optional. The Customer Match terms of service: https://support.google.com/adspolicy/answer/6299717. This must be accepted when ingesting UserData or MobileData. This field is not required for Partner Match User list.",
-          "enum": [
-            "TERMS_OF_SERVICE_STATUS_UNSPECIFIED",
-            "ACCEPTED",
-            "REJECTED"
-          ],
-          "enumDescriptions": [
-            "Not specified.",
-            "Status indicating the caller has chosen to accept the terms of service.",
-            "Status indicating the caller has chosen to reject the terms of service."
-          ],
+            "$ref": "Destination"
+          }
+        },
+        "validateOnly": {
+          "type": "boolean"
+        },
+        "removeAsOfTime": {
+          "format": "google-datetime",
           "type": "string"
         }
       },
-      "type": "object"
+      "type": "object",
+      "id": "RemoveAllAudienceMembersRequest"
     },
-    "UserData": {
-      "description": "Data that identifies the user. At least one identifier is required.",
-      "id": "UserData",
+    "UserListLicenseMetrics": {
+      "id": "UserListLicenseMetrics",
+      "type": "object",
       "properties": {
-        "userIdentifiers": {
-          "description": "Required. The identifiers for the user. It's possible to provide multiple instances of the same type of data (for example, multiple email addresses). To increase the likelihood of a match, provide as many identifiers as possible. At most 10 `userIdentifiers` can be provided in a single AudienceMember or Event.",
+        "revenueUsdMicros": {
+          "readOnly": true,
+          "type": "string",
+          "format": "int64"
+        },
+        "startDate": {
+          "type": "string",
+          "readOnly": true,
+          "format": "int64"
+        },
+        "impressionCount": {
+          "type": "string",
+          "readOnly": true,
+          "format": "int64"
+        },
+        "clickCount": {
+          "readOnly": true,
+          "type": "string",
+          "format": "int64"
+        },
+        "endDate": {
+          "readOnly": true,
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "IngestGoogleUserIdDataStatus": {
+      "type": "object",
+      "properties": {
+        "recordCount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "googleUserIdCount": {
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "id": "IngestGoogleUserIdDataStatus"
+    },
+    "IngestAudienceMembersResponse": {
+      "id": "IngestAudienceMembersResponse",
+      "type": "object",
+      "properties": {
+        "fieldWarnings": {
+          "type": "array",
           "items": {
-            "$ref": "UserIdentifier"
-          },
-          "type": "array"
-        }
-      },
-      "type": "object"
-    },
-    "UserIdentifier": {
-      "description": "A single identifier for the user.",
-      "id": "UserIdentifier",
-      "properties": {
-        "address": {
-          "$ref": "AddressInfo",
-          "description": "The known components of a user's address. Holds a grouping of identifiers that are matched all at once."
+            "$ref": "FieldWarning"
+          }
         },
-        "emailAddress": {
-          "description": "Hashed email address using SHA-256 hash function after normalization.",
-          "type": "string"
-        },
-        "phoneNumber": {
-          "description": "Hashed phone number using SHA-256 hash function after normalization (E164 standard).",
+        "requestId": {
           "type": "string"
         }
-      },
-      "type": "object"
-    },
-    "UserProperties": {
-      "description": "Advertiser-assessed information about the user at the time that the event happened. See https://support.google.com/google-ads/answer/14007601 for more details.",
-      "id": "UserProperties",
-      "properties": {
-        "customerType": {
-          "description": "Optional. Type of the customer associated with the event.",
-          "enum": [
-            "CUSTOMER_TYPE_UNSPECIFIED",
-            "NEW",
-            "RETURNING",
-            "REENGAGED"
-          ],
-          "enumDescriptions": [
-            "Unspecified CustomerType. Should never be used.",
-            "The customer is new to the advertiser.",
-            "The customer is returning to the advertiser.",
-            "The customer has re-engaged with the advertiser."
-          ],
-          "type": "string"
-        },
-        "customerValueBucket": {
-          "description": "Optional. The advertiser-assessed value of the customer.",
-          "enum": [
-            "CUSTOMER_VALUE_BUCKET_UNSPECIFIED",
-            "LOW",
-            "MEDIUM",
-            "HIGH"
-          ],
-          "enumDescriptions": [
-            "Unspecified CustomerValueBucket. Should never be used.",
-            "The customer is low value.",
-            "The customer is medium value.",
-            "The customer is high value."
-          ],
-          "type": "string"
-        }
-      },
-      "type": "object"
+      }
     },
     "WarningCount": {
-      "description": "The warning count for a given warning reason.",
       "id": "WarningCount",
+      "type": "object",
       "properties": {
+        "recordCount": {
+          "format": "int64",
+          "type": "string"
+        },
         "reason": {
-          "description": "The warning reason.",
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
           "enum": [
             "PROCESSING_WARNING_REASON_UNSPECIFIED",
             "PROCESSING_WARNING_REASON_KEK_PERMISSION_DENIED",
@@ -1270,37 +3010,351 @@
             "PROCESSING_WARNING_REASON_INVALID_WIP",
             "PROCESSING_WARNING_REASON_INVALID_KEK",
             "PROCESSING_WARNING_REASON_USER_IDENTIFIER_DECRYPTION_ERROR",
-            "PROCESSING_WARNING_REASON_INTERNAL_ERROR"
-          ],
-          "enumDescriptions": [
-            "The processing warning reason is unknown.",
-            "The system did not have the permissions needed to access the KEK.",
-            "The DEK failed to be decrypted.",
-            "The event has a decryption error.",
-            "The WIP could not be used because it was rejected by its attestation condition.",
-            "The WIP is formatted incorrectly or the WIP does not exist.",
-            "The KEK cannot decrypt data because it is the wrong KEK, or it does not exist.",
-            "Failed to decrypt th UserIdentifier data using the DEK.",
-            "Internal error."
-          ],
+            "PROCESSING_WARNING_REASON_INTERNAL_ERROR",
+            "PROCESSING_WARNING_REASON_AWS_AUTH_FAILED",
+            "PROCESSING_WARNING_REASON_CUSTOM_VARIABLE_NOT_ENABLED",
+            "PROCESSING_WARNING_REASON_CUSTOM_VARIABLE_NOT_PREDEFINED"
+          ]
+        },
+        "recordIndices": {
+          "items": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      }
+    },
+    "UserListGlobalLicense": {
+      "properties": {
+        "historicalPricings": {
+          "items": {
+            "$ref": "UserListLicensePricing"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "name": {
           "type": "string"
         },
+        "metrics": {
+          "$ref": "UserListLicenseMetrics",
+          "readOnly": true
+        },
+        "userListDisplayName": {
+          "readOnly": true,
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "USER_LIST_LICENSE_STATUS_UNSPECIFIED",
+            "USER_LIST_LICENSE_STATUS_ENABLED",
+            "USER_LIST_LICENSE_STATUS_DISABLED"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "pricing": {
+          "$ref": "UserListLicensePricing"
+        },
+        "licenseType": {
+          "type": "string",
+          "enum": [
+            "USER_LIST_GLOBAL_LICENSE_TYPE_UNSPECIFIED",
+            "USER_LIST_GLOBAL_LICENSE_TYPE_RESELLER",
+            "USER_LIST_GLOBAL_LICENSE_TYPE_DATA_MART_SELL_SIDE",
+            "USER_LIST_GLOBAL_LICENSE_TYPE_DATA_MART_BUY_SIDE"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "userListId": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "type": "object",
+      "id": "UserListGlobalLicense"
+    },
+    "EncryptedUserId": {
+      "type": "object",
+      "properties": {
+        "entityId": {
+          "format": "int64",
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "ENCRYPTION_SOURCE_UNSPECIFIED",
+            "AD_SERVING",
+            "DATA_TRANSFER"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ]
+        },
+        "entityType": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "ENCRYPTION_ENTITY_TYPE_UNSPECIFIED",
+            "CAMPAIGN_MANAGER_ACCOUNT",
+            "CAMPAIGN_MANAGER_ADVERTISER",
+            "DISPLAY_VIDEO_PARTNER",
+            "DISPLAY_VIDEO_ADVERTISER",
+            "GOOGLE_ADS_CUSTOMER",
+            "GOOGLE_AD_MANAGER_NETWORK_CODE"
+          ]
+        },
+        "encryptedId": {
+          "type": "string"
+        }
+      },
+      "id": "EncryptedUserId"
+    },
+    "User": {
+      "properties": {
+        "mobileData": {
+          "$ref": "MobileData"
+        },
+        "userData": {
+          "$ref": "UserData"
+        }
+      },
+      "id": "User",
+      "type": "object"
+    },
+    "EventLocation": {
+      "id": "EventLocation",
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "subcontinentCode": {
+          "type": "string"
+        },
+        "regionCode": {
+          "type": "string"
+        },
+        "subdivisionCode": {
+          "type": "string"
+        },
+        "storeId": {
+          "type": "string"
+        },
+        "continentCode": {
+          "type": "string"
+        }
+      }
+    },
+    "Location": {
+      "properties": {
+        "regionCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "type": "object",
+      "id": "Location"
+    },
+    "RemoveUserDataStatus": {
+      "properties": {
+        "userIdentifierCount": {
+          "type": "string",
+          "format": "int64"
+        },
         "recordCount": {
-          "description": "The count of records that have a warning.",
           "format": "int64",
           "type": "string"
         }
       },
+      "id": "RemoveUserDataStatus",
       "type": "object"
     },
-    "WarningInfo": {
-      "description": "Warning counts for each type of warning.",
-      "id": "WarningInfo",
+    "RetrieveInsightsRequest": {
       "properties": {
-        "warningCounts": {
-          "description": "A list of warnings and counts per warning reason.",
+        "userListId": {
+          "type": "string"
+        },
+        "baseline": {
+          "$ref": "Baseline"
+        }
+      },
+      "id": "RetrieveInsightsRequest",
+      "type": "object"
+    },
+    "ListUserListsResponse": {
+      "type": "object",
+      "id": "ListUserListsResponse",
+      "properties": {
+        "userLists": {
           "items": {
-            "$ref": "WarningCount"
+            "$ref": "UserList"
+          },
+          "type": "array"
+        },
+        "nextPageToken": {
+          "type": "string"
+        }
+      }
+    },
+    "CallInfo": {
+      "properties": {
+        "startTimestamp": {
+          "type": "string",
+          "format": "google-datetime"
+        }
+      },
+      "id": "CallInfo",
+      "type": "object"
+    },
+    "Baseline": {
+      "id": "Baseline",
+      "properties": {
+        "locationAutoDetectionEnabled": {
+          "type": "boolean"
+        },
+        "baselineLocation": {
+          "$ref": "Location"
+        }
+      },
+      "type": "object"
+    },
+    "Money": {
+      "type": "object",
+      "properties": {
+        "nanos": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "units": {
+          "format": "int64",
+          "type": "string"
+        },
+        "currencyCode": {
+          "type": "string"
+        }
+      },
+      "id": "Money"
+    },
+    "CompositeData": {
+      "properties": {
+        "ipData": {
+          "items": {
+            "$ref": "IpData"
+          },
+          "type": "array"
+        },
+        "userData": {
+          "$ref": "UserData"
+        }
+      },
+      "type": "object",
+      "id": "CompositeData"
+    },
+    "AdIdentifiers": {
+      "properties": {
+        "visitorPpid": {
+          "type": "string"
+        },
+        "wbraid": {
+          "type": "string"
+        },
+        "sessionAttributes": {
+          "type": "string"
+        },
+        "gclid": {
+          "type": "string"
+        },
+        "landingPageDeviceInfo": {
+          "$ref": "DeviceInfo"
+        },
+        "dclid": {
+          "type": "string"
+        },
+        "leadId": {
+          "type": "string"
+        },
+        "gbraid": {
+          "type": "string"
+        },
+        "mobileDeviceId": {
+          "type": "string"
+        },
+        "ppid": {
+          "type": "string"
+        },
+        "matchId": {
+          "type": "string"
+        },
+        "impressionId": {
+          "type": "string"
+        },
+        "encryptedUserIds": {
+          "type": "array",
+          "items": {
+            "$ref": "EncryptedUserId"
+          }
+        }
+      },
+      "type": "object",
+      "id": "AdIdentifiers"
+    },
+    "DataTypeCount": {
+      "properties": {
+        "type": {
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string",
+          "enum": [
+            "DATA_TYPE_UNSPECIFIED",
+            "EMAIL",
+            "PHONE_NUMBER",
+            "ADDRESS",
+            "IP_ADDRESS"
+          ]
+        },
+        "count": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "id": "DataTypeCount",
+      "type": "object"
+    },
+    "RetrieveRequestStatusResponse": {
+      "id": "RetrieveRequestStatusResponse",
+      "properties": {
+        "requestStatusPerDestination": {
+          "items": {
+            "$ref": "RequestStatusPerDestination"
           },
           "type": "array"
         }
@@ -1308,8 +3362,906 @@
       "type": "object"
     }
   },
+  "baseUrl": "https://datamanager.googleapis.com/",
   "servicePath": "",
+  "fullyEncodeReservedExpansion": true,
+  "revision": "20261212",
+  "parameters": {
+    "key": {
+      "description": "API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token.",
+      "location": "query",
+      "type": "string"
+    },
+    "fields": {
+      "description": "Selector specifying which fields to include in a partial response.",
+      "type": "string",
+      "location": "query"
+    },
+    "oauth_token": {
+      "description": "OAuth 2.0 token for the current user.",
+      "location": "query",
+      "type": "string"
+    },
+    "access_token": {
+      "location": "query",
+      "description": "OAuth access token.",
+      "type": "string"
+    },
+    "prettyPrint": {
+      "location": "query",
+      "default": "true",
+      "type": "boolean",
+      "description": "Returns response with indentations and line breaks."
+    },
+    "alt": {
+      "enumDescriptions": [
+        "Responses with Content-Type of application/json",
+        "Media download with context-dependent Content-Type",
+        "Responses with Content-Type of application/x-protobuf"
+      ],
+      "type": "string",
+      "enum": [
+        "json",
+        "media",
+        "proto"
+      ],
+      "default": "json",
+      "description": "Data format for response.",
+      "location": "query"
+    },
+    "quotaUser": {
+      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters.",
+      "location": "query",
+      "type": "string"
+    },
+    "$.xgafv": {
+      "location": "query",
+      "enumDescriptions": [
+        "v1 error format",
+        "v2 error format"
+      ],
+      "type": "string",
+      "enum": [
+        "1",
+        "2"
+      ],
+      "description": "V1 error format."
+    },
+    "upload_protocol": {
+      "description": "Upload protocol for media (e.g. \"raw\", \"multipart\").",
+      "type": "string",
+      "location": "query"
+    },
+    "callback": {
+      "location": "query",
+      "type": "string",
+      "description": "JSONP"
+    },
+    "uploadType": {
+      "type": "string",
+      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\").",
+      "location": "query"
+    }
+  },
+  "resources": {
+    "users": {
+      "methods": {
+        "ingest": {
+          "response": {
+            "$ref": "IngestUsersResponse"
+          },
+          "id": "datamanager.users.ingest",
+          "path": "v1/users:ingest",
+          "description": "",
+          "parameters": {},
+          "parameterOrder": [],
+          "scopes": [
+            "https://www.googleapis.com/auth/datamanager"
+          ],
+          "request": {
+            "$ref": "IngestUsersRequest"
+          },
+          "flatPath": "v1/users:ingest",
+          "httpMethod": "POST"
+        },
+        "remove": {
+          "parameters": {},
+          "request": {
+            "$ref": "RemoveUsersRequest"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/datamanager"
+          ],
+          "path": "v1/users:remove",
+          "flatPath": "v1/users:remove",
+          "id": "datamanager.users.remove",
+          "description": "",
+          "httpMethod": "POST",
+          "parameterOrder": [],
+          "response": {
+            "$ref": "RemoveUsersResponse"
+          }
+        }
+      }
+    },
+    "adEvents": {
+      "methods": {
+        "ingest": {
+          "description": "",
+          "flatPath": "v1/adEvents:ingest",
+          "parameters": {},
+          "path": "v1/adEvents:ingest",
+          "request": {
+            "$ref": "IngestAdEventsRequest"
+          },
+          "httpMethod": "POST",
+          "parameterOrder": [],
+          "id": "datamanager.adEvents.ingest",
+          "response": {
+            "$ref": "IngestAdEventsResponse"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/datamanager"
+          ]
+        }
+      }
+    },
+    "events": {
+      "methods": {
+        "ingest": {
+          "id": "datamanager.events.ingest",
+          "response": {
+            "$ref": "IngestEventsResponse"
+          },
+          "httpMethod": "POST",
+          "parameterOrder": [],
+          "description": "",
+          "parameters": {},
+          "path": "v1/events:ingest",
+          "flatPath": "v1/events:ingest",
+          "request": {
+            "$ref": "IngestEventsRequest"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/datamanager"
+          ]
+        }
+      }
+    },
+    "requestStatus": {
+      "methods": {
+        "retrieve": {
+          "id": "datamanager.requestStatus.retrieve",
+          "scopes": [
+            "https://www.googleapis.com/auth/datamanager"
+          ],
+          "parameters": {
+            "requestId": {
+              "location": "query",
+              "type": "string"
+            }
+          },
+          "response": {
+            "$ref": "RetrieveRequestStatusResponse"
+          },
+          "flatPath": "v1/requestStatus:retrieve",
+          "parameterOrder": [],
+          "path": "v1/requestStatus:retrieve",
+          "httpMethod": "GET",
+          "description": ""
+        }
+      }
+    },
+    "audienceMembers": {
+      "methods": {
+        "remove": {
+          "parameterOrder": [],
+          "scopes": [
+            "https://www.googleapis.com/auth/datamanager"
+          ],
+          "response": {
+            "$ref": "RemoveAudienceMembersResponse"
+          },
+          "id": "datamanager.audienceMembers.remove",
+          "parameters": {},
+          "httpMethod": "POST",
+          "request": {
+            "$ref": "RemoveAudienceMembersRequest"
+          },
+          "description": "",
+          "flatPath": "v1/audienceMembers:remove",
+          "path": "v1/audienceMembers:remove"
+        },
+        "removeAll": {
+          "parameters": {},
+          "response": {
+            "$ref": "RemoveAllAudienceMembersResponse"
+          },
+          "request": {
+            "$ref": "RemoveAllAudienceMembersRequest"
+          },
+          "path": "v1/audienceMembers:removeAll",
+          "parameterOrder": [],
+          "flatPath": "v1/audienceMembers:removeAll",
+          "httpMethod": "POST",
+          "description": "",
+          "id": "datamanager.audienceMembers.removeAll",
+          "scopes": [
+            "https://www.googleapis.com/auth/datamanager"
+          ]
+        },
+        "ingest": {
+          "parameterOrder": [],
+          "response": {
+            "$ref": "IngestAudienceMembersResponse"
+          },
+          "request": {
+            "$ref": "IngestAudienceMembersRequest"
+          },
+          "parameters": {},
+          "description": "",
+          "id": "datamanager.audienceMembers.ingest",
+          "scopes": [
+            "https://www.googleapis.com/auth/datamanager"
+          ],
+          "flatPath": "v1/audienceMembers:ingest",
+          "httpMethod": "POST",
+          "path": "v1/audienceMembers:ingest"
+        }
+      }
+    },
+    "accountTypes": {
+      "resources": {
+        "accounts": {
+          "resources": {
+            "insights": {
+              "methods": {
+                "retrieve": {
+                  "path": "v1/{+parent}/insights:retrieve",
+                  "id": "datamanager.accountTypes.accounts.insights.retrieve",
+                  "request": {
+                    "$ref": "RetrieveInsightsRequest"
+                  },
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/insights:retrieve",
+                  "description": "",
+                  "httpMethod": "POST",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "parent": {
+                      "required": true,
+                      "location": "path",
+                      "type": "string",
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+$"
+                    }
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "response": {
+                    "$ref": "RetrieveInsightsResponse"
+                  }
+                }
+              }
+            },
+            "userListGlobalLicenses": {
+              "methods": {
+                "create": {
+                  "response": {
+                    "$ref": "UserListGlobalLicense"
+                  },
+                  "id": "datamanager.accountTypes.accounts.userListGlobalLicenses.create",
+                  "parameters": {
+                    "parent": {
+                      "required": true,
+                      "type": "string",
+                      "location": "path",
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+$"
+                    }
+                  },
+                  "httpMethod": "POST",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "path": "v1/{+parent}/userListGlobalLicenses",
+                  "description": "",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "request": {
+                    "$ref": "UserListGlobalLicense"
+                  },
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userListGlobalLicenses"
+                },
+                "list": {
+                  "parameters": {
+                    "filter": {
+                      "type": "string",
+                      "location": "query"
+                    },
+                    "pageToken": {
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "required": true,
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+$",
+                      "location": "path",
+                      "type": "string"
+                    },
+                    "pageSize": {
+                      "format": "int32",
+                      "type": "integer",
+                      "location": "query"
+                    }
+                  },
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "id": "datamanager.accountTypes.accounts.userListGlobalLicenses.list",
+                  "response": {
+                    "$ref": "ListUserListGlobalLicensesResponse"
+                  },
+                  "description": "",
+                  "path": "v1/{+parent}/userListGlobalLicenses",
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userListGlobalLicenses",
+                  "httpMethod": "GET",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ]
+                },
+                "get": {
+                  "description": "",
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userListGlobalLicenses/{userListGlobalLicensesId}",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "httpMethod": "GET",
+                  "id": "datamanager.accountTypes.accounts.userListGlobalLicenses.get",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "location": "path",
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+/userListGlobalLicenses/[^/]+$",
+                      "type": "string",
+                      "required": true
+                    }
+                  },
+                  "path": "v1/{+name}",
+                  "response": {
+                    "$ref": "UserListGlobalLicense"
+                  }
+                },
+                "patch": {
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userListGlobalLicenses/{userListGlobalLicensesId}",
+                  "id": "datamanager.accountTypes.accounts.userListGlobalLicenses.patch",
+                  "httpMethod": "PATCH",
+                  "parameters": {
+                    "name": {
+                      "required": true,
+                      "location": "path",
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+/userListGlobalLicenses/[^/]+$",
+                      "type": "string"
+                    },
+                    "updateMask": {
+                      "location": "query",
+                      "format": "google-fieldmask",
+                      "type": "string"
+                    }
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "path": "v1/{+name}",
+                  "response": {
+                    "$ref": "UserListGlobalLicense"
+                  },
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "request": {
+                    "$ref": "UserListGlobalLicense"
+                  },
+                  "description": ""
+                }
+              },
+              "resources": {
+                "userListGlobalLicenseCustomerInfos": {
+                  "methods": {
+                    "list": {
+                      "httpMethod": "GET",
+                      "id": "datamanager.accountTypes.accounts.userListGlobalLicenses.userListGlobalLicenseCustomerInfos.list",
+                      "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userListGlobalLicenses/{userListGlobalLicensesId}/userListGlobalLicenseCustomerInfos",
+                      "scopes": [
+                        "https://www.googleapis.com/auth/datamanager"
+                      ],
+                      "parameters": {
+                        "pageSize": {
+                          "location": "query",
+                          "format": "int32",
+                          "type": "integer"
+                        },
+                        "pageToken": {
+                          "location": "query",
+                          "type": "string"
+                        },
+                        "parent": {
+                          "required": true,
+                          "type": "string",
+                          "pattern": "^accountTypes/[^/]+/accounts/[^/]+/userListGlobalLicenses/[^/]+$",
+                          "location": "path"
+                        },
+                        "filter": {
+                          "type": "string",
+                          "location": "query"
+                        }
+                      },
+                      "description": "",
+                      "parameterOrder": [
+                        "parent"
+                      ],
+                      "response": {
+                        "$ref": "ListUserListGlobalLicenseCustomerInfosResponse"
+                      },
+                      "path": "v1/{+parent}/userListGlobalLicenseCustomerInfos"
+                    }
+                  }
+                }
+              }
+            },
+            "partnerLinks": {
+              "methods": {
+                "create": {
+                  "httpMethod": "POST",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager",
+                    "https://www.googleapis.com/auth/datamanager.partnerlink"
+                  ],
+                  "id": "datamanager.accountTypes.accounts.partnerLinks.create",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "response": {
+                    "$ref": "PartnerLink"
+                  },
+                  "request": {
+                    "$ref": "PartnerLink"
+                  },
+                  "parameters": {
+                    "parent": {
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+$",
+                      "required": true,
+                      "type": "string",
+                      "location": "path"
+                    }
+                  },
+                  "path": "v1/{+parent}/partnerLinks",
+                  "description": "",
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/partnerLinks"
+                },
+                "delete": {
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/partnerLinks/{partnerLinksId}",
+                  "httpMethod": "DELETE",
+                  "description": "",
+                  "id": "datamanager.accountTypes.accounts.partnerLinks.delete",
+                  "response": {
+                    "$ref": "Empty"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager",
+                    "https://www.googleapis.com/auth/datamanager.partnerlink"
+                  ],
+                  "path": "v1/{+name}",
+                  "parameters": {
+                    "name": {
+                      "required": true,
+                      "type": "string",
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+/partnerLinks/[^/]+$",
+                      "location": "path"
+                    }
+                  }
+                },
+                "search": {
+                  "id": "datamanager.accountTypes.accounts.partnerLinks.search",
+                  "parameters": {
+                    "filter": {
+                      "type": "string",
+                      "location": "query"
+                    },
+                    "pageSize": {
+                      "location": "query",
+                      "type": "integer",
+                      "format": "int32"
+                    },
+                    "parent": {
+                      "required": true,
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+$",
+                      "location": "path",
+                      "type": "string"
+                    },
+                    "pageToken": {
+                      "type": "string",
+                      "location": "query"
+                    }
+                  },
+                  "response": {
+                    "$ref": "SearchPartnerLinksResponse"
+                  },
+                  "description": "",
+                  "path": "v1/{+parent}/partnerLinks:search",
+                  "httpMethod": "GET",
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/partnerLinks:search",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager",
+                    "https://www.googleapis.com/auth/datamanager.partnerlink"
+                  ],
+                  "parameterOrder": [
+                    "parent"
+                  ]
+                }
+              }
+            },
+            "userListDirectLicenses": {
+              "methods": {
+                "patch": {
+                  "request": {
+                    "$ref": "UserListDirectLicense"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "httpMethod": "PATCH",
+                  "description": "",
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userListDirectLicenses/{userListDirectLicensesId}",
+                  "id": "datamanager.accountTypes.accounts.userListDirectLicenses.patch",
+                  "path": "v1/{+name}",
+                  "response": {
+                    "$ref": "UserListDirectLicense"
+                  },
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "required": true,
+                      "location": "path",
+                      "type": "string",
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+/userListDirectLicenses/[^/]+$"
+                    },
+                    "updateMask": {
+                      "location": "query",
+                      "format": "google-fieldmask",
+                      "type": "string"
+                    }
+                  }
+                },
+                "list": {
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userListDirectLicenses",
+                  "httpMethod": "GET",
+                  "id": "datamanager.accountTypes.accounts.userListDirectLicenses.list",
+                  "response": {
+                    "$ref": "ListUserListDirectLicensesResponse"
+                  },
+                  "description": "",
+                  "parameters": {
+                    "filter": {
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "pageToken": {
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "required": true,
+                      "location": "path",
+                      "type": "string",
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+$"
+                    },
+                    "pageSize": {
+                      "type": "integer",
+                      "location": "query",
+                      "format": "int32"
+                    }
+                  },
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "path": "v1/{+parent}/userListDirectLicenses"
+                },
+                "create": {
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userListDirectLicenses",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "httpMethod": "POST",
+                  "path": "v1/{+parent}/userListDirectLicenses",
+                  "request": {
+                    "$ref": "UserListDirectLicense"
+                  },
+                  "description": "",
+                  "id": "datamanager.accountTypes.accounts.userListDirectLicenses.create",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "response": {
+                    "$ref": "UserListDirectLicense"
+                  },
+                  "parameters": {
+                    "parent": {
+                      "required": true,
+                      "type": "string",
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+$",
+                      "location": "path"
+                    }
+                  }
+                },
+                "get": {
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "description": "",
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userListDirectLicenses/{userListDirectLicensesId}",
+                  "httpMethod": "GET",
+                  "id": "datamanager.accountTypes.accounts.userListDirectLicenses.get",
+                  "parameters": {
+                    "name": {
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+/userListDirectLicenses/[^/]+$",
+                      "type": "string",
+                      "location": "path",
+                      "required": true
+                    }
+                  },
+                  "path": "v1/{+name}",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "response": {
+                    "$ref": "UserListDirectLicense"
+                  }
+                }
+              }
+            },
+            "reports": {
+              "methods": {
+                "retrievePartnerMatchReport": {
+                  "id": "datamanager.accountTypes.accounts.reports.retrievePartnerMatchReport",
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/reports:retrievePartnerMatchReport",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "httpMethod": "GET",
+                  "path": "v1/{+parent}/reports:retrievePartnerMatchReport",
+                  "description": "",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "parameters": {
+                    "pageSize": {
+                      "location": "query",
+                      "type": "integer",
+                      "format": "int32"
+                    },
+                    "parent": {
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+$",
+                      "required": true,
+                      "type": "string",
+                      "location": "path"
+                    },
+                    "pageToken": {
+                      "type": "string",
+                      "location": "query"
+                    },
+                    "filter": {
+                      "type": "string",
+                      "location": "query"
+                    },
+                    "endDate": {
+                      "type": "string",
+                      "format": "int64",
+                      "location": "query"
+                    },
+                    "currencyCode": {
+                      "type": "string",
+                      "location": "query"
+                    },
+                    "startDate": {
+                      "format": "int64",
+                      "location": "query",
+                      "type": "string"
+                    }
+                  },
+                  "response": {
+                    "$ref": "RetrievePartnerMatchReportResponse"
+                  }
+                }
+              }
+            },
+            "userLists": {
+              "methods": {
+                "list": {
+                  "response": {
+                    "$ref": "ListUserListsResponse"
+                  },
+                  "description": "",
+                  "id": "datamanager.accountTypes.accounts.userLists.list",
+                  "httpMethod": "GET",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "path": "v1/{+parent}/userLists",
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userLists",
+                  "parameters": {
+                    "parent": {
+                      "location": "path",
+                      "type": "string",
+                      "required": true,
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+$"
+                    },
+                    "pageToken": {
+                      "type": "string",
+                      "location": "query"
+                    },
+                    "filter": {
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "pageSize": {
+                      "format": "int32",
+                      "type": "integer",
+                      "location": "query"
+                    }
+                  }
+                },
+                "create": {
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "request": {
+                    "$ref": "UserList"
+                  },
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userLists",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "description": "",
+                  "parameters": {
+                    "validateOnly": {
+                      "location": "query",
+                      "type": "boolean"
+                    },
+                    "parent": {
+                      "required": true,
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+$",
+                      "type": "string",
+                      "location": "path"
+                    }
+                  },
+                  "path": "v1/{+parent}/userLists",
+                  "id": "datamanager.accountTypes.accounts.userLists.create",
+                  "httpMethod": "POST",
+                  "response": {
+                    "$ref": "UserList"
+                  }
+                },
+                "get": {
+                  "response": {
+                    "$ref": "UserList"
+                  },
+                  "description": "",
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "type": "string",
+                      "required": true,
+                      "location": "path",
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+/userLists/[^/]+$"
+                    }
+                  },
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userLists/{userListsId}",
+                  "id": "datamanager.accountTypes.accounts.userLists.get",
+                  "httpMethod": "GET",
+                  "path": "v1/{+name}"
+                },
+                "patch": {
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userLists/{userListsId}",
+                  "parameters": {
+                    "validateOnly": {
+                      "type": "boolean",
+                      "location": "query"
+                    },
+                    "name": {
+                      "location": "path",
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+/userLists/[^/]+$",
+                      "type": "string",
+                      "required": true
+                    },
+                    "updateMask": {
+                      "format": "google-fieldmask",
+                      "type": "string",
+                      "location": "query"
+                    }
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "description": "",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "request": {
+                    "$ref": "UserList"
+                  },
+                  "id": "datamanager.accountTypes.accounts.userLists.patch",
+                  "path": "v1/{+name}",
+                  "httpMethod": "PATCH",
+                  "response": {
+                    "$ref": "UserList"
+                  }
+                },
+                "delete": {
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "scopes": [
+                    "https://www.googleapis.com/auth/datamanager"
+                  ],
+                  "flatPath": "v1/accountTypes/{accountTypesId}/accounts/{accountsId}/userLists/{userListsId}",
+                  "httpMethod": "DELETE",
+                  "response": {
+                    "$ref": "Empty"
+                  },
+                  "id": "datamanager.accountTypes.accounts.userLists.delete",
+                  "parameters": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "^accountTypes/[^/]+/accounts/[^/]+/userLists/[^/]+$",
+                      "location": "path",
+                      "required": true
+                    },
+                    "validateOnly": {
+                      "type": "boolean",
+                      "location": "query"
+                    }
+                  },
+                  "path": "v1/{+name}",
+                  "description": ""
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "description": "A unified ingestion API for data partners, agencies and advertisers to connect first-party data across Google advertising products.",
+  "name": "datamanager",
+  "documentationLink": "https://developers.google.com/data-manager",
   "title": "Data Manager API",
-  "version": "v1",
-  "version_module": true
+  "protocol": "rest",
+  "id": "datamanager:v1",
+  "rootUrl": "https://datamanager.googleapis.com/",
+  "icons": {
+    "x16": "http://www.google.com/images/icons/product/search-16.gif",
+    "x32": "http://www.google.com/images/icons/product/search-32.gif"
+  },
+  "basePath": "",
+  "batchPath": "batch"
 }
